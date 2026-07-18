@@ -1,9 +1,7 @@
 -- coding_timer.lua
 --
 -- A self-contained Neovim coding tracker.
--- Place this file at:
---   ~/.config/nvim/plugin/coding_timer.lua
---
+-- 
 -- It records active coding time, edited files, saved line changes, languages,
 -- and daily/weekly totals in a JSON text file under Neovim's data directory.
 
@@ -32,6 +30,7 @@ local config = {
   -- JSON is a normal text format. On Linux, this normally becomes:
   -- ~/.local/share/nvim/coding-timer/stats.json
   data_file = vim.fn.stdpath("data") .. "/coding-timer/stats.json",
+  install_date = "July 17, 2026",
 
   -- These buffers are never counted.
   ignored_filetypes = {
@@ -1055,6 +1054,7 @@ local function build_report(period)
   local lines = {
     "CODING TIMER",
     "Status: " .. current_status(),
+	"Installed: " .. config.install_date,
     "",
   }
 
