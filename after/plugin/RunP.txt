@@ -1,0 +1,7 @@
+:R or :RunP, compile and run.
+Alt+l, move from code to terminal.
+Alt+h, move from terminal to code.
+F6, toggle between both sides.
+Esc Esc, enter terminal-normal mode.
+:RunPStop, stop the program.
+:RunPClose, close the terminal.
