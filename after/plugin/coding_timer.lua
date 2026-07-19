@@ -1,9 +1,12 @@
 -- coding_timer.lua
 --
 -- A self-contained Neovim coding tracker.
--- 
--- It records active coding time, edited files, saved line changes, languages,
--- and daily/weekly totals in a JSON text file under Neovim's data directory.
+-- Place this file at:
+--   ~/.config/nvim/plugin/coding_timer.lua
+--
+-- It records active coding time, projects, edited files, saved line changes,
+-- languages, and daily/weekly totals in a JSON text file under Neovim's data
+-- directory. Bounded snapshots protect memory while calculating line changes.
 
 if vim.g.loaded_coding_timer == 1 then
   return
@@ -13,8 +16,9 @@ vim.g.loaded_coding_timer = 1
 local uv = vim.uv or vim.loop
 local api = vim.api
 
-local VERSION = 1
+local VERSION = 2
 local GROUP_NAME = "CodingTimer"
+local NS_PER_SECOND = 1e9
 
 -- Change these values if you want different behavior.
 local config = {
@@ -30,7 +34,37 @@ local config = {
   -- JSON is a normal text format. On Linux, this normally becomes:
   -- ~/.local/share/nvim/coding-timer/stats.json
   data_file = vim.fn.stdpath("data") .. "/coding-timer/stats.json",
+
   install_date = "July 17, 2026",
+
+  -- A file must remain current for this long before its time starts counting.
+  minimum_file_seconds = 2,
+
+  -- Project markers are checked in priority order. Markers grouped together
+  -- have equal priority, which Neovim 0.12 supports through vim.fs.root().
+  project_markers = {
+    { ".git", ".hg" },
+    { "CMakeLists.txt", "meson.build", "Makefile" },
+    { "package.json", "deno.json", "deno.jsonc" },
+    { "Cargo.toml", "go.mod", "pyproject.toml", "setup.py" },
+    { "pom.xml", "build.gradle", "build.gradle.kts" },
+  },
+
+  -- Snapshot limits protect memory while preserving time tracking. Files over
+  -- either per-file limit still track time, language, project, and saves, but
+  -- line additions/removals are skipped for that file.
+  max_snapshot_files = 30,
+  max_snapshot_bytes = 1024 * 1024,
+  max_snapshot_lines = 30000,
+
+  -- These session-wide budgets stop several medium files from collectively
+  -- consuming too much memory. The line budget also bounds Lua table overhead.
+  max_snapshot_total_bytes = 8 * 1024 * 1024,
+  max_snapshot_total_lines = 150000,
+
+  -- Project detection is cached because walking parent directories repeatedly
+  -- is wasteful, but the cache itself is also bounded.
+  max_project_cache_entries = 500,
 
   -- These buffers are never counted.
   ignored_filetypes = {
@@ -101,11 +135,16 @@ local state = {
   manually_paused = false,
   focused = true,
   current_buf = nil,
+  current_buffer_entered_ns = nil,
   last_activity_ns = nil,
   last_tick_ns = nil,
   last_flush_time = os.time(),
   timer = nil,
   snapshots = {},
+  snapshot_skips = {},
+  snapshot_warnings = {},
+  project_cache = {},
+  project_cache_size = 0,
   data = nil,
   pending = nil,
   dirty = false,
@@ -159,7 +198,7 @@ local function ensure_day(data, date_key)
   return day
 end
 
-local function ensure_file(day, path, language)
+local function ensure_file(day, path, language, project)
   local file = day.files[path]
   if type(file) ~= "table" then
     file = {}
@@ -171,6 +210,12 @@ local function ensure_file(day, path, language)
   file.lines_added = number_or_zero(file.lines_added)
   file.lines_removed = number_or_zero(file.lines_removed)
   file.writes = number_or_zero(file.writes)
+
+  if project then
+    file.project_key = project.key
+    file.project_name = project.name
+    file.project_root = project.root
+  end
 
   return file
 end
@@ -390,6 +435,159 @@ local function release_lock(lock_path)
   end
 end
 
+local function normalize_path(path)
+  if not path or path == "" then
+    return nil
+  end
+  if vim.fs and vim.fs.normalize then
+    return vim.fs.normalize(path)
+  end
+  return vim.fn.fnamemodify(path, ":p")
+end
+
+local function comparable_path(path)
+  local normalized = normalize_path(path)
+  if not normalized then
+    return nil
+  end
+  return normalized:gsub("\\", "/"):gsub("/+$", "")
+end
+
+local function path_is_inside(path, directory)
+  local comparable_file = comparable_path(path)
+  local comparable_directory = comparable_path(directory)
+  if not comparable_file or not comparable_directory or comparable_directory == "" then
+    return false
+  end
+  return comparable_file == comparable_directory
+    or comparable_file:sub(1, #comparable_directory + 1) == comparable_directory .. "/"
+end
+
+local function path_basename(path)
+  if vim.fs and vim.fs.basename then
+    return vim.fs.basename(path)
+  end
+  return path:gsub("[\\/]+$", ""):match("([^\\/]+)$") or path
+end
+
+local function flattened_project_markers()
+  local markers = {}
+  for _, item in ipairs(config.project_markers) do
+    if type(item) == "table" then
+      for _, marker in ipairs(item) do
+        markers[#markers + 1] = marker
+      end
+    else
+      markers[#markers + 1] = item
+    end
+  end
+  return markers
+end
+
+local function is_project_marker(path)
+  local basename = path_basename(path)
+  for _, marker in ipairs(flattened_project_markers()) do
+    if basename == marker then
+      return true
+    end
+  end
+  return false
+end
+
+local function clear_project_cache()
+  state.project_cache = {}
+  state.project_cache_size = 0
+end
+
+local function cache_project(path, project)
+  if not state.project_cache[path] then
+    if state.project_cache_size >= config.max_project_cache_entries then
+      clear_project_cache()
+    end
+    state.project_cache_size = state.project_cache_size + 1
+  end
+  state.project_cache[path] = project
+end
+
+local function remove_cached_project(path)
+  if path and state.project_cache[path] then
+    state.project_cache[path] = nil
+    state.project_cache_size = math.max(0, state.project_cache_size - 1)
+  end
+end
+
+local function project_for_path(path)
+  path = normalize_path(path)
+  if not path then
+    return {
+      key = "__standalone__",
+      name = "Standalone files",
+      root = nil,
+    }
+  end
+
+  local cached = state.project_cache[path]
+  if cached then
+    return cached
+  end
+
+  local root
+  if vim.fs and vim.fs.root then
+    local ok, detected = pcall(vim.fs.root, path, config.project_markers)
+    if not ok then
+      ok, detected = pcall(vim.fs.root, path, flattened_project_markers())
+    end
+    if ok then
+      root = detected
+    end
+  end
+
+  root = normalize_path(root)
+  if not root then
+    local cwd = normalize_path(vim.fn.getcwd())
+    local home = normalize_path(uv.os_homedir and uv.os_homedir() or vim.env.HOME)
+    local comparable_cwd = comparable_path(cwd)
+    if
+      cwd
+      and path_is_inside(path, cwd)
+      and comparable_cwd ~= comparable_path(home)
+      and comparable_cwd ~= ""
+      and comparable_cwd ~= "/"
+    then
+      root = cwd
+    end
+  end
+
+  local project
+  if root then
+    project = {
+      key = root,
+      name = path_basename(root),
+      root = root,
+    }
+  else
+    project = {
+      key = "__standalone__",
+      name = "Standalone files",
+      root = nil,
+    }
+  end
+
+  cache_project(path, project)
+  return project
+end
+
+local function project_from_file(path, file)
+  if type(file) == "table" and file.project_key and file.project_name then
+    return {
+      key = file.project_key,
+      name = file.project_name,
+      root = file.project_root,
+    }
+  end
+  return project_for_path(path)
+end
+
 local function merge_data(base, extra)
   for date_key, extra_day in pairs(extra.days or {}) do
     local day = ensure_day(base, date_key)
@@ -398,7 +596,15 @@ local function merge_data(base, extra)
     day.lines_removed = day.lines_removed + number_or_zero(extra_day.lines_removed)
 
     for path, extra_file in pairs(extra_day.files or {}) do
-      local file = ensure_file(day, path, extra_file.language)
+      local project
+      if extra_file.project_key and extra_file.project_name then
+        project = {
+          key = extra_file.project_key,
+          name = extra_file.project_name,
+          root = extra_file.project_root,
+        }
+      end
+      local file = ensure_file(day, path, extra_file.language, project)
       file.seconds = round_hundredths(file.seconds + number_or_zero(extra_file.seconds))
       file.lines_added = file.lines_added + number_or_zero(extra_file.lines_added)
       file.lines_removed = file.lines_removed + number_or_zero(extra_file.lines_removed)
@@ -469,9 +675,9 @@ flush = function(force_message)
   return true
 end
 
-local function apply_time(data, date_key, path, language, seconds)
+local function apply_time(data, date_key, path, language, project, seconds)
   local day = ensure_day(data, date_key)
-  local file = ensure_file(day, path, language)
+  local file = ensure_file(day, path, language, project)
   local language_entry = ensure_language(day, language)
 
   day.seconds = round_hundredths(day.seconds + seconds)
@@ -487,14 +693,15 @@ local function record_time(path, language, seconds)
   end
 
   local date_key = os.date("%Y-%m-%d")
-  apply_time(state.data, date_key, path, language, seconds)
-  apply_time(state.pending, date_key, path, language, seconds)
+  local project = project_for_path(path)
+  apply_time(state.data, date_key, path, language, project, seconds)
+  apply_time(state.pending, date_key, path, language, project, seconds)
   state.dirty = true
 end
 
-local function apply_edit(data, date_key, path, language, added, removed)
+local function apply_edit(data, date_key, path, language, project, added, removed)
   local day = ensure_day(data, date_key)
-  local file = ensure_file(day, path, language)
+  local file = ensure_file(day, path, language, project)
   local language_entry = ensure_language(day, language)
 
   day.lines_added = day.lines_added + added
@@ -510,14 +717,15 @@ local function apply_edit(data, date_key, path, language, added, removed)
   language_entry.files[path] = true
 end
 
-local function record_edit(path, language, added, removed)
-  if added == 0 and removed == 0 then
+local function record_edit(path, language, added, removed, force_write)
+  if added == 0 and removed == 0 and not force_write then
     return
   end
 
   local date_key = os.date("%Y-%m-%d")
-  apply_edit(state.data, date_key, path, language, added, removed)
-  apply_edit(state.pending, date_key, path, language, added, removed)
+  local project = project_for_path(path)
+  apply_edit(state.data, date_key, path, language, project, added, removed)
+  apply_edit(state.pending, date_key, path, language, project, added, removed)
   state.dirty = true
 end
 
@@ -592,12 +800,17 @@ local function sync_current_buffer(now)
   if not is_trackable(actual_buf) then
     local changed = state.current_buf ~= nil or state.last_activity_ns ~= nil
     state.current_buf = nil
+    state.current_buffer_entered_ns = nil
     state.last_activity_ns = nil
     return changed
   end
 
   if state.current_buf ~= actual_buf or not state.last_activity_ns then
+    local changed_buffers = state.current_buf ~= actual_buf
     state.current_buf = actual_buf
+    if changed_buffers or not state.current_buffer_entered_ns then
+      state.current_buffer_entered_ns = now or uv.hrtime()
+    end
     state.last_activity_ns = now or uv.hrtime()
     return true
   end
@@ -620,9 +833,144 @@ local function buffer_lines(buf)
   return lines
 end
 
+local function snapshot_eligibility(buf, path)
+  local ok, line_count = pcall(api.nvim_buf_line_count, buf)
+  if not ok then
+    return false, "the buffer line count is unavailable"
+  end
+  if line_count > config.max_snapshot_lines then
+    return false, string.format("more than %d lines", config.max_snapshot_lines)
+  end
+
+  local bytes = 0
+  local stat = path and uv.fs_stat(path) or nil
+  if stat and stat.size then
+    bytes = stat.size
+  end
+
+  local offset_ok, buffer_bytes = pcall(api.nvim_buf_get_offset, buf, line_count)
+  if offset_ok and type(buffer_bytes) == "number" and buffer_bytes >= 0 then
+    bytes = math.max(bytes, buffer_bytes)
+  end
+
+  if bytes > config.max_snapshot_bytes then
+    return false, string.format("larger than %d KiB", math.floor(config.max_snapshot_bytes / 1024))
+  end
+
+  return true, nil, bytes
+end
+
+local function warn_snapshot_skip(path, reason)
+  local warning_key = path .. "\0" .. reason
+  if state.snapshot_warnings[warning_key] then
+    return
+  end
+  state.snapshot_warnings[warning_key] = true
+
+  vim.schedule(function()
+    vim.notify(
+      string.format(
+        "Coding Timer: line tracking skipped for %s because it is %s. Time and project tracking continue.",
+        vim.fn.fnamemodify(path, ":~:."),
+        reason
+      ),
+      vim.log.levels.WARN
+    )
+  end)
+end
+
+local function remember_snapshot_skip(buf, path, reason, warn)
+  state.snapshots[buf] = nil
+  state.snapshot_skips[buf] = {
+    path = path,
+    reason = reason,
+    changedtick = api.nvim_buf_get_changedtick(buf),
+  }
+  if warn then
+    warn_snapshot_skip(path, reason)
+  end
+end
+
+local function trim_snapshots(keep_buf)
+  local snapshots = {}
+  local total_bytes = 0
+  local total_lines = 0
+  for buf, snapshot in pairs(state.snapshots) do
+    snapshots[#snapshots + 1] = {
+      buf = buf,
+      snapshot = snapshot,
+    }
+    total_bytes = total_bytes + number_or_zero(snapshot.bytes)
+    total_lines = total_lines + number_or_zero(snapshot.line_count)
+  end
+
+  local snapshot_count = #snapshots
+  if
+    snapshot_count <= config.max_snapshot_files
+    and total_bytes <= config.max_snapshot_total_bytes
+    and total_lines <= config.max_snapshot_total_lines
+  then
+    return
+  end
+
+  table.sort(snapshots, function(left, right)
+    return number_or_zero(left.snapshot.last_used_ns) < number_or_zero(right.snapshot.last_used_ns)
+  end)
+
+  local current_buf = api.nvim_get_current_buf()
+  for _, item in ipairs(snapshots) do
+    if
+      snapshot_count <= config.max_snapshot_files
+      and total_bytes <= config.max_snapshot_total_bytes
+      and total_lines <= config.max_snapshot_total_lines
+    then
+      break
+    end
+    if item.buf ~= keep_buf and item.buf ~= current_buf then
+      state.snapshots[item.buf] = nil
+      state.snapshot_skips[item.buf] = {
+        path = item.snapshot.path,
+        reason = "evicted by the snapshot budget",
+        changedtick = item.snapshot.changedtick,
+      }
+      snapshot_count = snapshot_count - 1
+      total_bytes = total_bytes - number_or_zero(item.snapshot.bytes)
+      total_lines = total_lines - number_or_zero(item.snapshot.line_count)
+    end
+  end
+end
+
+local function store_snapshot(buf, path, lines, bytes)
+  state.snapshots[buf] = {
+    path = path,
+    lines = lines,
+    bytes = bytes or 0,
+    line_count = #lines,
+    changedtick = api.nvim_buf_get_changedtick(buf),
+    last_used_ns = uv.hrtime(),
+  }
+  state.snapshot_skips[buf] = nil
+  trim_snapshots(buf)
+end
+
+local function touch_snapshot(buf)
+  local snapshot = state.snapshots[buf]
+  if snapshot then
+    snapshot.last_used_ns = uv.hrtime()
+  end
+end
+
 local function snapshot_buffer(buf, new_file)
   if not is_trackable(buf) then
     state.snapshots[buf] = nil
+    state.snapshot_skips[buf] = nil
+    return
+  end
+
+  local path = buffer_path(buf)
+  local allowed, reason, bytes = snapshot_eligibility(buf, path)
+  if not allowed then
+    remember_snapshot_skip(buf, path, reason, true)
     return
   end
 
@@ -631,10 +979,7 @@ local function snapshot_buffer(buf, new_file)
     return
   end
 
-  state.snapshots[buf] = {
-    path = buffer_path(buf),
-    lines = lines,
-  }
+  store_snapshot(buf, path, lines, new_file and 0 or bytes)
 end
 
 local function lines_to_text(lines)
@@ -684,14 +1029,45 @@ local function handle_write(buf)
   end
 
   local path = buffer_path(buf)
+  if not path then
+    return
+  end
+
+  if is_project_marker(path) then
+    clear_project_cache()
+  end
+
+  local allowed, reason, bytes = snapshot_eligibility(buf, path)
+  if not allowed then
+    local previous = state.snapshot_skips[buf] or state.snapshots[buf]
+    local previous_tick = previous and previous.changedtick
+    local current_tick = api.nvim_buf_get_changedtick(buf)
+    if previous_tick and current_tick ~= previous_tick then
+      record_edit(path, buffer_language(buf, path), 0, 0, true)
+    end
+    remember_snapshot_skip(buf, path, reason, true)
+    if state.dirty then
+      flush(false)
+    end
+    return
+  end
+
   local current_lines = buffer_lines(buf)
-  if not path or not current_lines then
+  if not current_lines then
     return
   end
 
   local snapshot = state.snapshots[buf]
   if not snapshot then
-    state.snapshots[buf] = { path = path, lines = current_lines }
+    local skipped = state.snapshot_skips[buf]
+    local current_tick = api.nvim_buf_get_changedtick(buf)
+    if skipped and skipped.changedtick and current_tick ~= skipped.changedtick then
+      record_edit(path, buffer_language(buf, path), 0, 0, true)
+    end
+    store_snapshot(buf, path, current_lines, bytes)
+    if state.dirty then
+      flush(false)
+    end
     return
   end
 
@@ -699,10 +1075,7 @@ local function handle_write(buf)
   local language = buffer_language(buf, path)
   record_edit(path, language, added, removed)
 
-  state.snapshots[buf] = {
-    path = path,
-    lines = current_lines,
-  }
+  store_snapshot(buf, path, current_lines, bytes)
 
   if state.dirty then
     flush(false)
@@ -728,12 +1101,15 @@ tick = function(skip_buffer_sync)
   if not state.manually_paused and state.focused and is_trackable(state.current_buf) then
     local last_activity = state.last_activity_ns
     if last_activity then
-      local idle_limit_ns = config.idle_timeout_seconds * 1000000000
+      local idle_limit_ns = config.idle_timeout_seconds * NS_PER_SECOND
       local active_until = last_activity + idle_limit_ns
       local active_end = math.min(now, active_until)
+      local entered_at = state.current_buffer_entered_ns or now
+      local counting_starts_at = entered_at + (config.minimum_file_seconds * NS_PER_SECOND)
+      local count_from = math.max(previous, counting_starts_at)
 
-      if active_end > previous then
-        local seconds = (active_end - previous) / 1000000000
+      if active_end > count_from then
+        local seconds = (active_end - count_from) / NS_PER_SECOND
         local path = buffer_path(state.current_buf)
         if path then
           record_time(path, buffer_language(state.current_buf, path), seconds)
@@ -753,7 +1129,7 @@ local function mark_activity(buf)
   local now = uv.hrtime()
   local switching_buffers = state.current_buf ~= buf
   local returning_from_idle = state.last_activity_ns
-    and now - state.last_activity_ns > config.idle_timeout_seconds * 1000000000
+    and now - state.last_activity_ns > config.idle_timeout_seconds * NS_PER_SECOND
 
   if switching_buffers or returning_from_idle or not state.last_activity_ns then
     -- BufEnter already changed Neovim's current buffer. Skip the polling
@@ -764,9 +1140,13 @@ local function mark_activity(buf)
 
   if is_trackable(buf) then
     state.current_buf = buf
+    if switching_buffers or not state.current_buffer_entered_ns then
+      state.current_buffer_entered_ns = now
+    end
     state.last_activity_ns = now
   else
     state.current_buf = nil
+    state.current_buffer_entered_ns = nil
     state.last_activity_ns = nil
   end
 end
@@ -802,7 +1182,15 @@ local function current_status()
     return "Waiting for a code file"
   end
 
-  local idle_seconds = (uv.hrtime() - state.last_activity_ns) / 1000000000
+  if state.current_buffer_entered_ns then
+    local time_in_file = (uv.hrtime() - state.current_buffer_entered_ns) / NS_PER_SECOND
+    if time_in_file < config.minimum_file_seconds then
+      local remaining = math.ceil(config.minimum_file_seconds - time_in_file)
+      return string.format("Starting in %ds", remaining)
+    end
+  end
+
+  local idle_seconds = (uv.hrtime() - state.last_activity_ns) / NS_PER_SECOND
   if idle_seconds > config.idle_timeout_seconds then
     return "Idle"
   end
@@ -850,6 +1238,7 @@ local function aggregate(date_keys)
     lines_removed = 0,
     files = {},
     languages = {},
+    projects = {},
   }
 
   for _, date_key in ipairs(date_keys) do
@@ -860,10 +1249,14 @@ local function aggregate(date_keys)
       result.lines_removed = result.lines_removed + number_or_zero(day.lines_removed)
 
       for path, day_file in pairs(day.files or {}) do
+        local project = project_from_file(path, day_file)
         local file = result.files[path]
         if not file then
           file = {
             language = day_file.language or "unknown",
+            project_key = project.key,
+            project_name = project.name,
+            project_root = project.root,
             seconds = 0,
             lines_added = 0,
             lines_removed = 0,
@@ -877,6 +1270,32 @@ local function aggregate(date_keys)
         file.lines_added = file.lines_added + number_or_zero(day_file.lines_added)
         file.lines_removed = file.lines_removed + number_or_zero(day_file.lines_removed)
         file.writes = file.writes + number_or_zero(day_file.writes)
+
+        local project_entry = result.projects[project.key]
+        if not project_entry then
+          project_entry = {
+            key = project.key,
+            name = project.name,
+            root = project.root,
+            seconds = 0,
+            lines_added = 0,
+            lines_removed = 0,
+            files = {},
+            edited_files = {},
+            languages = {},
+          }
+          result.projects[project.key] = project_entry
+        end
+
+        project_entry.seconds = project_entry.seconds + number_or_zero(day_file.seconds)
+        project_entry.lines_added = project_entry.lines_added + number_or_zero(day_file.lines_added)
+        project_entry.lines_removed = project_entry.lines_removed
+          + number_or_zero(day_file.lines_removed)
+        project_entry.files[path] = true
+        if number_or_zero(day_file.writes) > 0 then
+          project_entry.edited_files[path] = true
+        end
+        project_entry.languages[day_file.language or "unknown"] = true
       end
 
       for language, day_language in pairs(day.languages or {}) do
@@ -912,6 +1331,14 @@ local function count_edited_files(summary)
     if number_or_zero(file.writes) > 0 then
       count = count + 1
     end
+  end
+  return count
+end
+
+local function count_keys(values)
+  local count = 0
+  for _, _ in pairs(values or {}) do
+    count = count + 1
   end
   return count
 end
@@ -975,6 +1402,7 @@ local function add_summary(lines, title, summary)
   lines[#lines + 1] = title
   lines[#lines + 1] = string.format("  %-16s %s", "Time coded", format_duration(summary.seconds))
   lines[#lines + 1] = string.format("  %-16s %d", "Files edited", count_edited_files(summary))
+  lines[#lines + 1] = string.format("  %-16s %d", "Projects", count_keys(summary.projects))
   lines[#lines + 1] =
     string.format("  %-16s +%d  -%d", "Saved lines", summary.lines_added, summary.lines_removed)
   lines[#lines + 1] = string.format("  %-16s %s", "Languages", language_summary(summary, 5))
@@ -1018,6 +1446,47 @@ local function add_daily_breakdown(lines, date_keys)
   end
 end
 
+local function add_projects(lines, summary)
+  local projects = {}
+  for _, project in pairs(summary.projects or {}) do
+    projects[#projects + 1] = project
+  end
+
+  table.sort(projects, function(left, right)
+    if left.seconds == right.seconds then
+      local left_changes = left.lines_added + left.lines_removed
+      local right_changes = right.lines_added + right.lines_removed
+      if left_changes == right_changes then
+        return left.name:lower() < right.name:lower()
+      end
+      return left_changes > right_changes
+    end
+    return left.seconds > right.seconds
+  end)
+
+  if #projects == 0 then
+    return
+  end
+
+  lines[#lines + 1] = ""
+  lines[#lines + 1] = "PROJECTS"
+  for index = 1, math.min(#projects, 5) do
+    local project = projects[index]
+    lines[#lines + 1] = string.format(
+      "  %d. %-28s %-9s  %d files  +%d -%d",
+      index,
+      project.name,
+      format_duration(project.seconds),
+      count_keys(project.edited_files),
+      project.lines_added,
+      project.lines_removed
+    )
+    if project.root then
+      lines[#lines + 1] = "     " .. short_path(project.root)
+    end
+  end
+end
+
 local function add_top_files(lines, summary)
   local files = {}
   for path, file in pairs(summary.files) do
@@ -1054,12 +1523,13 @@ local function build_report(period)
   local lines = {
     "CODING TIMER",
     "Status: " .. current_status(),
-	"Installed: " .. config.install_date,
+    "Installed: " .. config.install_date,
     "",
   }
 
   if period == "today" then
     add_summary(lines, "TODAY · " .. friendly_date(today_key, true), today)
+    add_projects(lines, today)
     add_top_files(lines, today)
     return lines
   end
@@ -1071,6 +1541,7 @@ local function build_report(period)
         and friendly_date(keys[1], false) .. " to " .. friendly_date(keys[#keys], false)
       or "No recorded dates"
     add_summary(lines, "ALL TIME · " .. range, total)
+    add_projects(lines, total)
     add_top_files(lines, total)
     return lines
   end
@@ -1088,6 +1559,7 @@ local function build_report(period)
     week
   )
   add_daily_breakdown(lines, week_keys)
+  add_projects(lines, week)
   add_top_files(lines, week)
   return lines
 end
@@ -1154,6 +1626,34 @@ local function open_data_file()
   vim.cmd("split " .. vim.fn.fnameescape(config.data_file))
 end
 
+local function current_project()
+  local buf = api.nvim_get_current_buf()
+  if not is_trackable(buf) then
+    return nil
+  end
+  local path = buffer_path(buf)
+  return path and project_for_path(path) or nil
+end
+
+local function format_bytes(bytes)
+  if bytes >= 1024 * 1024 then
+    return string.format("%.1f MiB", bytes / (1024 * 1024))
+  end
+  return string.format("%.1f KiB", bytes / 1024)
+end
+
+local function snapshot_memory_stats()
+  local count = 0
+  local bytes = 0
+  local lines = 0
+  for _, snapshot in pairs(state.snapshots) do
+    count = count + 1
+    bytes = bytes + number_or_zero(snapshot.bytes)
+    lines = lines + number_or_zero(snapshot.line_count)
+  end
+  return count, bytes, lines, count_keys(state.snapshot_skips)
+end
+
 local function create_commands()
   api.nvim_create_user_command("CodingTimer", function()
     show_stats("week")
@@ -1182,8 +1682,15 @@ local function create_commands()
   api.nvim_create_user_command("CodingTimerStatus", function()
     tick()
     local today = aggregate({ os.date("%Y-%m-%d") })
+    local project = current_project()
+    local project_text = project and ", project " .. project.name or ""
     vim.notify(
-      string.format("Coding Timer: %s, today %s", current_status(), format_duration(today.seconds)),
+      string.format(
+        "Coding Timer: %s%s, today %s",
+        current_status(),
+        project_text,
+        format_duration(today.seconds)
+      ),
       vim.log.levels.INFO
     )
   end, { desc = "Show the coding timer status", force = true })
@@ -1192,6 +1699,33 @@ local function create_commands()
     desc = "Open the coding timer JSON data file",
     force = true,
   })
+
+  api.nvim_create_user_command("CodingTimerMemory", function()
+    local count, bytes, lines, skipped = snapshot_memory_stats()
+    vim.notify(
+      string.format(
+        "Coding Timer memory: %d/%d snapshots, %s/%s source, %d/%d lines, %d skipped",
+        count,
+        config.max_snapshot_files,
+        format_bytes(bytes),
+        format_bytes(config.max_snapshot_total_bytes),
+        lines,
+        config.max_snapshot_total_lines,
+        skipped
+      ),
+      vim.log.levels.INFO
+    )
+  end, { desc = "Show coding timer snapshot memory usage", force = true })
+
+  api.nvim_create_user_command("CodingTimerRefreshProjects", function()
+    clear_project_cache()
+    local project = current_project()
+    vim.notify(
+      "Coding Timer project cache refreshed"
+        .. (project and ". Current project: " .. project.name or ""),
+      vim.log.levels.INFO
+    )
+  end, { desc = "Refresh coding timer project detection", force = true })
 end
 
 local function create_autocommands()
@@ -1222,8 +1756,13 @@ local function create_autocommands()
   }, {
     group = group,
     callback = function(event)
-      if not state.snapshots[event.buf] and is_trackable(event.buf) then
-        snapshot_buffer(event.buf, false)
+      if state.snapshots[event.buf] then
+        touch_snapshot(event.buf)
+      elseif is_trackable(event.buf) then
+        local skipped = state.snapshot_skips[event.buf]
+        if not skipped or skipped.reason == "evicted by the snapshot budget" then
+          snapshot_buffer(event.buf, false)
+        end
       end
       mark_activity(event.buf)
     end,
@@ -1246,16 +1785,27 @@ local function create_autocommands()
     end,
   })
 
-  api.nvim_create_autocmd({ "BufDelete", "BufWipeout" }, {
+  api.nvim_create_autocmd({ "BufUnload", "BufDelete", "BufWipeout" }, {
     group = group,
     callback = function(event)
+      local tracked = state.snapshots[event.buf] or state.snapshot_skips[event.buf]
+      if tracked and tracked.path then
+        remove_cached_project(tracked.path)
+      end
       state.snapshots[event.buf] = nil
+      state.snapshot_skips[event.buf] = nil
       if state.current_buf == event.buf then
         tick()
         state.current_buf = nil
+        state.current_buffer_entered_ns = nil
         state.last_activity_ns = nil
       end
     end,
+  })
+
+  api.nvim_create_autocmd("DirChanged", {
+    group = group,
+    callback = clear_project_cache,
   })
 
   api.nvim_create_autocmd("FocusLost", {

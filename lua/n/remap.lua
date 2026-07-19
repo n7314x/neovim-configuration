@@ -1,5 +1,13 @@
 vim.g.mapleader = " "
-vim.keymap.set("n", "<leader>pv", vim.cmd.Ex)
+
+vim.keymap.set(
+    "n",
+    "<leader>pv",
+    "<cmd>Neotree toggle filesystem reveal left<CR>",
+    {
+        silent = true,
+    }
+)
 
 -- truly the best remap ive ever discovered
 vim.keymap.set("i", "jk", "<Esc>", { silent = true })
@@ -14,6 +22,7 @@ vim.keymap.set("n", "<C-u>", "<C-u>zz")
 vim.keymap.set("n", "n", "nzzzv")
 vim.keymap.set("n", "N", "Nzzzv")
 vim.keymap.set("n", "=ap", "ma=ap'a")
+vim.keymap.set("n", "Q", "<cmd>w<CR>", { desc = "Save file" })
 
 -- greatest remap ever (according to mr primeagen)
 vim.keymap.set("x", "<leader>p", [["_dP]])
@@ -58,6 +67,26 @@ vim.keymap.set(
     "n",
     "<leader>el",
     "oif err != nil {<CR>}<Esc>O.logger.Error(\"error\", \"error\", err)<Esc>F.;i"
+)
+
+vim.keymap.set(
+    "n",
+    "<leader>e",
+    "<cmd>Neotree toggle filesystem reveal left<CR>",
+    {
+        silent = true,
+        desc = "Toggle file explorer",
+    }
+)
+
+vim.keymap.set(
+    "n",
+    "<leader>f",
+    "<cmd>Neotree float filesystem reveal<CR>",
+    {
+        silent = true,
+        desc = "Floating file explorer",
+    }
 )
 
 vim.keymap.set("n", "<leader><leader>", function()
