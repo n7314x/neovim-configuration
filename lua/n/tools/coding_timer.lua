@@ -1,8 +1,7 @@
 -- coding_timer.lua
 --
 -- A self-contained Neovim coding tracker.
--- Place this file at:
---   ~/.config/nvim/plugin/coding_timer.lua
+-- Loaded by plugin/coding_timer.lua.
 --
 -- It records active coding time, projects, edited files, saved line changes,
 -- languages, and daily/weekly totals in a JSON text file under Neovim's data
@@ -73,7 +72,6 @@ local config = {
     ["dashboard"] = true,
     ["gitcommit"] = true,
     ["gitrebase"] = true,
-    ["harpoon"] = true,
     ["help"] = true,
     ["lazy"] = true,
     ["mason"] = true,

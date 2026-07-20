@@ -1,9 +1,6 @@
 -- RunP: a single-file C++ project runner for Neovim 0.11+
 --
--- Recommended location:
---   ~/.config/nvim/plugin/runp.lua
---
--- Neovim automatically loads Lua files from the plugin directory.
+-- Loaded and configured by plugin/runp.lua.
 
 local M = {}
 local uv = vim.uv
@@ -715,9 +712,5 @@ function M.setup(options)
     desc = "RunP: toggle output and code",
   })
 end
-
--- Edit the defaults near the top of this file for permanent customization.
--- You may also define vim.g.runp_config before this file loads.
-M.setup(vim.g.runp_config or {})
 
 return M

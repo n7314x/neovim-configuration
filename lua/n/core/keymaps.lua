@@ -1,5 +1,3 @@
-vim.g.mapleader = " "
-
 vim.keymap.set(
     "n",
     "<leader>pv",
@@ -11,7 +9,10 @@ vim.keymap.set(
 
 -- truly the best remap ive ever discovered
 vim.keymap.set("i", "jk", "<Esc>", { silent = true })
+vim.keymap.set("i", "JK", "<Esc>", { silent = true })
 vim.keymap.set("i", "kj", "<Esc>", { silent = true })
+vim.keymap.set("i", "KJ", "<Esc>", { silent = true })
+
 
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv")
 vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
@@ -22,8 +23,6 @@ vim.keymap.set("n", "<C-u>", "<C-u>zz")
 vim.keymap.set("n", "n", "nzzzv")
 vim.keymap.set("n", "N", "Nzzzv")
 vim.keymap.set("n", "=ap", "ma=ap'a")
-vim.keymap.set("n", "Q", "<cmd>w<CR>", { desc = "Save file" })
-
 -- greatest remap ever (according to mr primeagen)
 vim.keymap.set("x", "<leader>p", [["_dP]])
 
@@ -33,7 +32,6 @@ vim.keymap.set("n", "<leader>Y", [["+Y]])
 
 vim.keymap.set({ "n", "v" }, "<leader>d", "\"_d")
 
--- This is going to get me cancelled
 vim.keymap.set("i", "<C-c>", "<Esc>")
 
 vim.keymap.set("n", "Q", "<nop>")
@@ -92,4 +90,3 @@ vim.keymap.set(
 vim.keymap.set("n", "<leader><leader>", function()
     vim.cmd("so")
 end)
-

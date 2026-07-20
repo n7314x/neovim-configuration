@@ -14,10 +14,12 @@ dashboard.section.header.val = {
 
 dashboard.section.buttons.val = {
     dashboard.button("e", "  New file", ":ene <BAR> startinsert<CR>"),
-    dashboard.button("f", "󰱼  Find file", ":Telescope find_files<CR>"),
-    dashboard.button("r", "  Recent files", ":Telescope oldfiles<CR>"),
-    dashboard.button("g", "󰊢  Search text", ":Telescope live_grep<CR>"),
-    dashboard.button("c", "  Neovim config", ":cd ~/.config/nvim | Telescope find_files<CR>"),
+    dashboard.button("f", "󰱼  Browse files", ":Neotree float filesystem reveal<CR>"),
+    dashboard.button(
+        "c",
+        "  Neovim config",
+        ":cd ~/.config/nvim <BAR> Neotree float filesystem reveal<CR>"
+    ),
     dashboard.button("q", "󰅚  Quit Neovim", ":qa<CR>"),
 }
 

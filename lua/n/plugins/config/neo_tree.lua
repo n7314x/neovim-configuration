@@ -107,19 +107,19 @@ require("neo-tree").setup({
             enabled = true,
         },
     },
+})
 
-	vim.api.nvim_create_autocmd("VimEnter", {
-		callback = function()
-			local path = vim.fn.argv(0)
+vim.api.nvim_create_autocmd("VimEnter", {
+    callback = function()
+        local path = vim.fn.argv(0)
 
-			if path ~= "" and vim.fn.isdirectory(path) == 1 then
-				require("neo-tree.command").execute({
-					action = "show",
-					source = "filesystem",
-					position = "left",
-					dir = path,
-				})
-			end
-		end,
-	})
+        if path ~= "" and vim.fn.isdirectory(path) == 1 then
+            require("neo-tree.command").execute({
+                action = "show",
+                source = "filesystem",
+                position = "left",
+                dir = path,
+            })
+        end
+    end,
 })
