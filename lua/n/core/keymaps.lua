@@ -7,7 +7,7 @@ vim.keymap.set(
     }
 )
 
--- truly the best remap ive ever discovered
+-- truly the best remap ive ever discovered; lets you press the keys below to exit insert mode
 vim.keymap.set("i", "jk", "<Esc>", { silent = true })
 vim.keymap.set("i", "JK", "<Esc>", { silent = true })
 vim.keymap.set("i", "kj", "<Esc>", { silent = true })
@@ -23,6 +23,7 @@ vim.keymap.set("n", "<C-u>", "<C-u>zz")
 vim.keymap.set("n", "n", "nzzzv")
 vim.keymap.set("n", "N", "Nzzzv")
 vim.keymap.set("n", "=ap", "ma=ap'a")
+
 -- greatest remap ever (according to mr primeagen)
 vim.keymap.set("x", "<leader>p", [["_dP]])
 
@@ -67,6 +68,7 @@ vim.keymap.set(
     "oif err != nil {<CR>}<Esc>O.logger.Error(\"error\", \"error\", err)<Esc>F.;i"
 )
 
+-- opens the neotree sidebar filesystem
 vim.keymap.set(
     "n",
     "<leader>e",
@@ -77,6 +79,7 @@ vim.keymap.set(
     }
 )
 
+-- opens the neotree floating filesystem
 vim.keymap.set(
     "n",
     "<leader>f",
@@ -87,6 +90,14 @@ vim.keymap.set(
     }
 )
 
-vim.keymap.set("n", "<leader><leader>", function()
-    vim.cmd("so")
-end)
+-- this stops macros from recording after pressing q and requires you to leader then press q
+vim.keymap.set("n", "q", "<Nop>", { silent = true })
+vim.keymap.set("n", "<leader>q", "q")
+
+-- write to a file by pressing leaader then w instead of just doing :w
+vim.keymap.set("n", "<leader>w", "<cmd>w<CR>", { noremap = true, silent = true })
+-- does the same thing as above except in insert mode
+vim.keymap.set("i", "<leader>w", "<Esc><cmd>w<CR>a", { noremap = true, silent = true })
+
+-- this lets you press leader and then x to write then exit
+vim.keymap.set("n", "<leader>x", "<cmd>wq<CR>", { silent = true })
