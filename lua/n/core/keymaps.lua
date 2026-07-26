@@ -96,8 +96,6 @@ vim.keymap.set("n", "<leader>q", "q")
 
 -- write to a file by pressing leaader then w instead of just doing :w
 vim.keymap.set("n", "<leader>w", "<cmd>w<CR>", { noremap = true, silent = true })
--- does the same thing as above except in insert mode
-vim.keymap.set("i", "<leader>w", "<Esc><cmd>w<CR>a", { noremap = true, silent = true })
 
 -- this lets you press leader and then x to write then exit
 vim.keymap.set("n", "<leader>x", "<cmd>wq<CR>", { silent = true })

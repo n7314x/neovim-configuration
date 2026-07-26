@@ -6,3 +6,4 @@ vim.g.maplocalleader = " "
 require("n.core.options")
 require("n.core.keymaps")
 require("n.plugins")
+require("n.tools.copyplus")
