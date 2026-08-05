@@ -15,6 +15,13 @@ return require("packer").startup(function(use)
         end,
     })
 
+    use({
+        "folke/flash.nvim",
+        config = function()
+            require("n.plugins.config.flash")
+        end,
+    })
+
     -- Web syntax and editing support
     use({
         "nvim-treesitter/nvim-treesitter",
@@ -93,6 +100,36 @@ return require("packer").startup(function(use)
     })
 
     use({
+        "folke/snacks.nvim",
+        tag = "v2.31.0",
+        after = "catppuccin",
+        config = function()
+            require("n.plugins.config.snacks")
+        end,
+    })
+
+    use({
+        "akinsho/bufferline.nvim",
+        tag = "v4.9.1",
+        after = "catppuccin",
+        requires = {
+            "nvim-tree/nvim-web-devicons",
+        },
+        config = function()
+            require("n.plugins.config.bufferline")
+        end,
+    })
+
+    use({
+        "folke/which-key.nvim",
+        tag = "v3.17.0",
+        after = "catppuccin",
+        config = function()
+            require("n.plugins.config.which_key")
+        end,
+    })
+
+    use({
         "nvim-lualine/lualine.nvim",
         requires = {
             "nvim-tree/nvim-web-devicons",
@@ -122,6 +159,13 @@ return require("packer").startup(function(use)
         },
         config = function()
             require("n.plugins.config.neo_tree")
+        end,
+    })
+
+    use({
+        "sphamba/smear-cursor.nvim",
+        config = function()
+            require("n.plugins.config.smear")
         end,
     })
 end)

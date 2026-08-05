@@ -1,4 +1,19 @@
-:R or :RunP, compile and run.
+:R or :RunP, compile all discovered C++ sources directly with g++ and run.
+:T or :CMakeRunP, configure (when needed), build, and run a CMake executable.
+
+The CMake runner finds the top-level parent CMakeLists.txt within the nearest
+`.git` or `.runp-root` boundary (or the nearest parent when neither exists) and
+uses <root>/build.
+It skips `cmake -B build` when that build tree has a valid cache, generated build
+files, and RunP target metadata. It always runs `cmake --build build` before the
+program. CMake's File API supplies the real executable path, including custom
+target output names and directories.
+
+With multiple executable targets, open a source file belonging to the target.
+You can also set `vim.g.runp_config.cmake_target`. Other CMake options include
+`cmake_build_dir`, `cmake_configure_args`, and `cmake_build_args`. Target
+discovery requires CMake 3.19 or newer.
+
 Alt+l, move from code to terminal.
 Alt+h, move from terminal to code.
 F6, toggle between both sides.
