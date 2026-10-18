@@ -1,0 +1,14 @@
+int main() {
+	if (
+			line.front() == '[' &&
+			line.back() == ']'
+	   ) {
+		currentSection =
+			trim(
+					line.substr(
+						1,
+						line.size()-2
+						)
+				)
+	}
+}

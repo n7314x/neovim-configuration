@@ -43,37 +43,21 @@ vim.keymap.set("n", "<C-j>", "<cmd>cprev<CR>zz")
 vim.keymap.set("n", "<leader>k", "<cmd>lnext<CR>zz", { desc = "Next location-list item" })
 vim.keymap.set("n", "<leader>j", "<cmd>lprev<CR>zz", { desc = "Previous location-list item" })
 
+vim.keymap.set("n", "<leader>cd", function()
+    vim.diagnostic.open_float({ scope = "line" })
+end, { desc = "Show line diagnostics" })
+
+vim.keymap.set("n", "[d", function()
+    vim.diagnostic.jump({ count = -1, float = true })
+end, { desc = "Previous diagnostic" })
+
+vim.keymap.set("n", "]d", function()
+    vim.diagnostic.jump({ count = 1, float = true })
+end, { desc = "Next diagnostic" })
+
 vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], {
     desc = "Replace word under cursor",
 })
-
-vim.keymap.set(
-    "n",
-    "<leader>ee",
-    "oif err != nil {<CR>}<Esc>Oreturn err<Esc>",
-    { desc = "Insert Go error return" }
-)
-
-vim.keymap.set(
-    "n",
-    "<leader>ea",
-    "oassert.NoError(err, \"\")<Esc>F\";a",
-    { desc = "Insert Go error assertion" }
-)
-
-vim.keymap.set(
-    "n",
-    "<leader>ef",
-    "oif err != nil {<CR>}<Esc>Olog.Fatalf(\"error: %s\\n\", err.Error())<Esc>jj",
-    { desc = "Insert Go fatal error" }
-)
-
-vim.keymap.set(
-    "n",
-    "<leader>el",
-    "oif err != nil {<CR>}<Esc>O.logger.Error(\"error\", \"error\", err)<Esc>F.;i",
-    { desc = "Insert Go logger error" }
-)
 
 -- opens the neotree sidebar filesystem
 vim.keymap.set(
@@ -124,7 +108,23 @@ vim.keymap.set("n", "<leader>l", "<cmd>wincmd l<CR>", {
 vim.keymap.set("n", "q", "<Nop>", { silent = true })
 vim.keymap.set("n", "<leader>q", "q", { desc = "Record macro" })
 
--- write to a file by pressing leaader then w instead of just doing :w
+-- Make exact :q and :w commands act on all windows and buffers.
+-- Neovim requires user commands to start with a capital letter, so map
+-- the typed :wp command to :Wp when Enter is pressed.
+vim.keymap.set("c", "<CR>", function()
+    if vim.fn.getcmdtype() == ":" then
+        local command = vim.fn.getcmdline()
+        if command == "wp" then
+            return "<C-u>Wp<CR>"
+        end
+        if command == "q" or command == "w" then
+            return "a<CR>"
+        end
+    end
+    return "<CR>"
+end, { expr = true })
+
+-- write to a file by pressing leader then w instead of just doing :w
 vim.keymap.set("n", "<leader>w", "<cmd>w<CR>", {
     noremap = true,
     silent = true,

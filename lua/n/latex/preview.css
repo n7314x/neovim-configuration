@@ -1,0 +1,87 @@
+/* Local PDF.js preview styling; keep Debian's viewer.css untouched. */
+:root {
+  color-scheme: dark;
+  --body-bg-color: #191c20;
+  --main-color: #e8edf2;
+  --toolbar-bg-color: #24282e;
+  --toolbar-border-color: #343a42;
+  --toolbar-icon-bg-color: #e8edf2;
+  --toolbar-icon-hover-bg-color: #ffffff;
+  --field-bg-color: #30353d;
+  --field-color: #f2f5f8;
+  --field-border-color: #505862;
+  --dropdown-btn-bg-color: #30353d;
+  --sidebar-toolbar-bg-color: #24282e;
+  --sidebar-narrow-bg-color: #191c20;
+  --button-hover-color: #414851;
+  --toggled-btn-color: #ffffff;
+  --toggled-btn-bg-color: #3d5368;
+  --page-margin: 0 auto;
+  --page-border: 0;
+  --pdfViewer-padding-bottom: 0;
+}
+
+#viewerContainer,
+#outerContainer,
+.pdfViewer {
+  background: var(--body-bg-color);
+}
+
+.pdfViewer {
+  margin: 0;
+  padding: 0;
+}
+
+.pdfViewer .page,
+.pdfViewer.removePageBorders .page {
+  margin: 0 auto;
+  border: 0;
+  border-image: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+:root.preview-dark-pdf .pdfViewer .page {
+  background-color: #1f1f1f;
+}
+
+:root.preview-dark-pdf .pdfViewer .page canvas,
+:root.preview-dark-pdf .thumbnailImage {
+  filter: invert(0.87) hue-rotate(180deg) brightness(0.92);
+}
+
+#previewDarkToggle {
+  width: auto;
+  min-width: 76px;
+  height: 26px;
+  margin: 3px 5px;
+  padding: 0 8px;
+  border: 1px solid #59616c;
+  border-radius: 5px;
+  background: #343b44;
+  color: #f2f5f8;
+  font: 600 12px sans-serif;
+  cursor: pointer;
+}
+
+#previewDarkToggle[aria-pressed="true"] {
+  background: #385875;
+  border-color: #648db0;
+}
+
+#previewDarkToggle:hover,
+#previewDarkToggle:focus-visible {
+  background: #4a6176;
+  outline: 2px solid #8eb8dd;
+  outline-offset: -2px;
+}
+
+#previewSyncHint {
+  color: #c5cdd6;
+}
+
+@media (max-width: 1050px) {
+  #previewSyncHint {
+    display: none;
+  }
+}

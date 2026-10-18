@@ -1,0 +1,68 @@
+*react-kit.txt*                 React development kit for Neovim 0.12+
+
+==============================================================================
+CONTENTS                                                     *react-kit-contents*
+
+1. Introduction ........................................ |react-kit|
+2. Setup ................................................ |react-kit-setup|
+3. Commands ........................................... |react-kit-commands|
+4. Keymaps ........................................... |react-kit-keymaps|
+5. Highlights ..................................... |react-kit-highlights|
+
+==============================================================================
+INTRODUCTION                                                   *react-kit*
+
+react-kit.nvim configures React, JSX/TSX, TypeScript, Tailwind CSS 3/4, CSS,
+HTML, completion, snippets, tag editing, and Prettier behind one setup API.
+It requires Neovim 0.12 or newer and uses vim.lsp.config() plus
+vim.lsp.enable().
+
+See README.md for the full dependency list and configuration example. Run
+`:checkhealth react-kit` to verify the local installation.
+
+==============================================================================
+SETUP                                                     *react-kit-setup*
+
+>lua
+    require("react-kit").setup()
+<
+
+Pass a table to override defaults. Integrations have an `enabled` field,
+servers can be set to `false`, and individual keymaps or highlight links can
+also be set to `false`.
+
+==============================================================================
+COMMANDS                                                *react-kit-commands*
+
+                                                *:ReactKitFormat*
+:ReactKitFormat         Format the current buffer with Conform/Prettier.
+
+                                                *:ReactKitOrganizeImports*
+:ReactKitOrganizeImports
+                        Apply the TypeScript organize-imports source action.
+
+                                                *:ReactKitInlayHints*
+:ReactKitInlayHints     Toggle native LSP inlay hints for the current buffer.
+
+                                                *:ReactKitInfo*
+:ReactKitInfo           List LSP clients attached to the current buffer.
+
+==============================================================================
+KEYMAPS                                                  *react-kit-keymaps*
+
+The defaults are buffer-local to JavaScript, JavaScript React, TypeScript, and
+TypeScript React buffers. See README.md for the complete mapping table.
+
+==============================================================================
+HIGHLIGHTS                                            *react-kit-highlights*
+
+ReactKitComponent     React component classes and interfaces
+ReactKitProp          JSX/TSX properties
+ReactKitTag           JSX/TSX tags
+ReactKitInlayHint     LSP inlay hints
+
+Override these groups through `setup({ highlights = ... })`. Capture links are
+customizable through `highlight_links`; set a link to `false` to let the active
+colorscheme control it.
+
+vim:tw=78:ts=8:noet:ft=help:norl:

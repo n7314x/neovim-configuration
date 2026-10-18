@@ -1,0 +1,84 @@
+{
+  "task_id": "8a4fcb2a6516",
+  "status": "completed",
+  "started_at": 1787067037.7823873,
+  "finished_at": 1787067276.566796,
+  "prompt": "determine the strongest safe verification available for this Neovim configuration without modifying it. check Lua syntax, module loading, startup errors, plugin configuration, and any headless Neovim checks that can run on this system. run the available checks and clearly report what actually executed, what passed, what failed, and what could not be verified.",
+  "tool_calls": 22,
+  "inspected_files": [
+    ".",
+    "lua/n/plugins/init.lua",
+    "nvim.log"
+  ],
+  "changed_files": [],
+  "commands": [],
+  "verifications": [
+    {
+      "tool": "verify_project",
+      "ok": true,
+      "verification_ok": false,
+      "executed": 0,
+      "selected_tests": []
+    },
+    {
+      "tool": "verify_targeted",
+      "ok": true,
+      "verification_ok": false,
+      "executed": 0,
+      "selected_tests": []
+    }
+  ],
+  "failures": [
+    {
+      "kind": "tool",
+      "tool": "restricted_shell",
+      "detail": "PermissionError: shell chaining, pipes, redirects, and substitutions are disabled in CYBER"
+    },
+    {
+      "kind": "verification",
+      "tool": "verify_project",
+      "detail": "no supported verification checks were detected"
+    },
+    {
+      "kind": "tool",
+      "tool": "restricted_shell",
+      "detail": "PermissionError: command is not allowed by the CYBER shell policy: nvim"
+    },
+    {
+      "kind": "tool",
+      "tool": "restricted_shell",
+      "detail": "PermissionError: command is not allowed by the CYBER shell policy: lua"
+    },
+    {
+      "kind": "tool",
+      "tool": "restricted_shell",
+      "detail": "PermissionError: command is not allowed by the CYBER shell policy: luajit"
+    },
+    {
+      "kind": "tool",
+      "tool": "restricted_shell",
+      "detail": "PermissionError: command is not allowed by the CYBER shell policy: luac"
+    },
+    {
+      "kind": "tool",
+      "tool": "search_text",
+      "detail": "argument 'max_results' must be <= 200"
+    },
+    {
+      "kind": "tool",
+      "tool": "search_text",
+      "detail": "argument 'max_results' must be <= 200"
+    },
+    {
+      "kind": "tool",
+      "tool": "search_text",
+      "detail": "argument 'max_results' must be <= 200"
+    },
+    {
+      "kind": "verification",
+      "tool": "verify_targeted",
+      "detail": "no targeted verifier is available for these file types"
+    }
+  ],
+  "protocol_recoveries": 0
+}

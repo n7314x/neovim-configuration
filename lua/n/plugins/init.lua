@@ -2,11 +2,22 @@ vim.cmd("packadd packer.nvim")
 vim.cmd("filetype plugin indent on")
 vim.cmd("syntax enable")
 
-require("n.plugins.config.web_syntax")
-
 return require("packer").startup(function(use)
     -- Plugin manager and editing tools
     use("wbthomason/packer.nvim")
+
+    -- Installed with the normal plugin set, but loaded only by `nvim lat ...`.
+    use({
+        "lervag/vimtex",
+        opt = true,
+        commit = "997878de3c0c1a6a73326375744ebc483cb65823",
+    })
+
+    use({
+        "L3MON4D3/LuaSnip",
+        opt = true,
+        tag = "v2.5.0",
+    })
 
     use({
         "mbbill/undotree",
@@ -22,25 +33,6 @@ return require("packer").startup(function(use)
         end,
     })
 
-    -- Web syntax and editing support
-    use({
-        "nvim-treesitter/nvim-treesitter",
-        branch = "master",
-        run = function()
-            require("nvim-treesitter.install").update({ with_sync = true })()
-        end,
-        config = function()
-            require("n.plugins.config.treesitter")
-        end,
-    })
-
-    use({
-        "windwp/nvim-ts-autotag",
-        config = function()
-            require("n.plugins.config.autotag")
-        end,
-    })
-
     use({
         "windwp/nvim-autopairs",
         event = "InsertEnter",
@@ -49,34 +41,32 @@ return require("packer").startup(function(use)
         end,
     })
 
-    -- Language tooling
     use({
-        "mason-org/mason-lspconfig.nvim",
+        "nvim-treesitter/nvim-treesitter",
+        branch = "main",
+        run = ":TSUpdate",
+    })
+
+    -- React, TypeScript, Tailwind, completion, and formatting
+    use({
+        vim.fn.stdpath("config") .. "/react-kit.nvim",
         requires = {
+            { "windwp/nvim-ts-autotag" },
             { "mason-org/mason.nvim" },
+            { "mason-org/mason-lspconfig.nvim" },
             { "neovim/nvim-lspconfig" },
+            {
+                "saghen/blink.cmp",
+                tag = "v1.10.2",
+                requires = { { "rafamadriz/friendly-snippets" } },
+            },
+            { "stevearc/conform.nvim" },
         },
         config = function()
-            require("n.plugins.config.lsp")
-        end,
-    })
-
-    -- Completion and formatting
-    use({
-        "saghen/blink.cmp",
-        tag = "v1.10.2",
-        requires = {
-            { "rafamadriz/friendly-snippets" },
-        },
-        config = function()
-            require("n.plugins.config.completion")
-        end,
-    })
-
-    use({
-        "stevearc/conform.nvim",
-        config = function()
-            require("n.plugins.config.formatting")
+            require("n.plugins.config.treesitter_main")
+            require("react-kit").setup({
+                formatting = { format_on_save = false },
+            })
         end,
     })
 

@@ -284,7 +284,7 @@ vim.api.nvim_create_autocmd("VimEnter", {
 
         if path ~= "" and vim.fn.isdirectory(path) == 1 then
             require("neo-tree.command").execute({
-                action = "show",
+                action = "focus",
                 source = "filesystem",
                 position = "left",
                 dir = path,

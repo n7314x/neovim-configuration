@@ -1,4 +1,44 @@
 require("snacks").setup({
+    image = {
+        -- Render raster image files as images when they are opened. SVG is
+        -- intentionally omitted so it remains editable as text.
+        formats = {
+            "png",
+            "apng",
+            "jpg",
+            "jpeg",
+            "jpe",
+            "jfif",
+            "gif",
+            "bmp",
+            "webp",
+            "tif",
+            "tiff",
+            "heic",
+            "heif",
+            "avif",
+            "ico",
+            "cur",
+            "jp2",
+            "j2k",
+            "pbm",
+            "pgm",
+            "ppm",
+            "pnm",
+            "pam",
+            "exr",
+            "hdr",
+            "dds",
+            "tga",
+            "pcx",
+            "psd",
+            "xbm",
+            "xpm",
+        },
+        doc = {
+            enabled = false,
+        },
+    },
     indent = {
         enabled = false,
     },
@@ -6,10 +46,7 @@ require("snacks").setup({
         enabled = true,
     },
     notifier = {
-        enabled = true,
-        timeout = 3000,
-        style = "compact",
-        top_down = true,
+        enabled = false,
     },
     picker = {
         enabled = true,
@@ -23,6 +60,8 @@ require("snacks").setup({
         },
     },
 })
+
+require("n.plugins.config.statuscolumn").setup()
 
 local map = vim.keymap.set
 
@@ -53,7 +92,3 @@ end, { desc = "Help tags" })
 map("n", "<leader>pk", function()
     Snacks.picker.keymaps()
 end, { desc = "Search keymaps" })
-
-map("n", "<leader>nh", function()
-    Snacks.notifier.show_history()
-end, { desc = "Notification history" })

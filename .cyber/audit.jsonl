@@ -1,0 +1,376 @@
+{"ts": 1787065159.5739238, "event": "tool_start", "tool": "project_index", "args": {"max_files": 5000, "max_symbols_per_file": 120}}
+{"ts": 1787065159.5885653, "event": "tool_complete", "tool": "project_index"}
+{"ts": 1787065159.5896814, "event": "tool_start", "tool": "list_files", "args": {"path": ".", "max_entries": 300}}
+{"ts": 1787065159.59192, "event": "tool_complete", "tool": "list_files"}
+{"ts": 1787065180.5616195, "event": "tool_start", "tool": "list_files", "args": {"path": "lua", "max_entries": 300}}
+{"ts": 1787065180.5623186, "event": "tool_complete", "tool": "list_files"}
+{"ts": 1787065180.5644197, "event": "tool_start", "tool": "list_files", "args": {"path": "plugin", "max_entries": 300}}
+{"ts": 1787065180.5668616, "event": "tool_complete", "tool": "list_files"}
+{"ts": 1787065180.5723004, "event": "tool_start", "tool": "read_file", "args": {"path": "init.lua", "max_chars": 50000}}
+{"ts": 1787065180.5728912, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787065180.573567, "event": "tool_start", "tool": "read_file", "args": {"path": "README.md", "max_chars": 50000}}
+{"ts": 1787065180.5740569, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787065200.3473527, "event": "tool_start", "tool": "list_files", "args": {"path": "lua/n", "max_entries": 300}}
+{"ts": 1787065200.3486345, "event": "tool_complete", "tool": "list_files"}
+{"ts": 1787065200.350275, "event": "tool_start", "tool": "search_text", "args": {"query": "require(", "path": "lua/n", "max_results": 200}}
+{"ts": 1787065200.3626432, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787065200.364133, "event": "tool_start", "tool": "search_text", "args": {"query": "vim.keymap.set", "path": ".", "max_results": 200}}
+{"ts": 1787065200.3788185, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787065200.3801854, "event": "tool_start", "tool": "search_text", "args": {"query": "nvim_create_autocmd", "path": ".", "max_results": 200}}
+{"ts": 1787065200.3935285, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787065200.3947995, "event": "tool_start", "tool": "search_text", "args": {"query": "nvim_create_user_command", "path": ".", "max_results": 200}}
+{"ts": 1787065200.4074779, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787065227.3631237, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/init.lua", "max_chars": 50000}}
+{"ts": 1787065227.3637865, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787065227.3647344, "event": "tool_start", "tool": "list_files", "args": {"path": "lua/n/core", "max_entries": 100}}
+{"ts": 1787065227.3654983, "event": "tool_complete", "tool": "list_files"}
+{"ts": 1787065227.3673465, "event": "tool_start", "tool": "list_files", "args": {"path": "lua/n/plugins", "max_entries": 200}}
+{"ts": 1787065227.3683958, "event": "tool_complete", "tool": "list_files"}
+{"ts": 1787065227.374077, "event": "tool_start", "tool": "list_files", "args": {"path": "lua/n/plugins/config", "max_entries": 300}}
+{"ts": 1787065227.3772857, "event": "tool_complete", "tool": "list_files"}
+{"ts": 1787065227.3789198, "event": "tool_start", "tool": "list_files", "args": {"path": "lua/n/tools", "max_entries": 200}}
+{"ts": 1787065227.3798702, "event": "tool_complete", "tool": "list_files"}
+{"ts": 1787065227.3806767, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/core/options.lua", "max_chars": 50000}}
+{"ts": 1787065227.382114, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787065227.3833613, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/core/keymaps.lua", "max_chars": 50000}}
+{"ts": 1787065227.384311, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787065227.3898726, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/plugins/init.lua", "max_chars": 50000}}
+{"ts": 1787065227.3915038, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787065227.392924, "event": "tool_start", "tool": "read_file", "args": {"path": "plugin/coding_timer.lua", "max_chars": 50000}}
+{"ts": 1787065227.3942735, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787065227.3951416, "event": "tool_start", "tool": "read_file", "args": {"path": "plugin/runp.lua", "max_chars": 50000}}
+{"ts": 1787065227.3964398, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787065266.8879187, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/plugins/config/lsp.lua", "max_chars": 50000}}
+{"ts": 1787065266.8886445, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787065266.889651, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/plugins/config/completion.lua", "max_chars": 50000}}
+{"ts": 1787065266.890149, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787065266.8913429, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/plugins/config/formatting.lua", "max_chars": 50000}}
+{"ts": 1787065266.8919241, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787065266.8925474, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/plugins/config/treesitter.lua", "max_chars": 50000}}
+{"ts": 1787065266.893005, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787065266.8966923, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/plugins/config/web_syntax.lua", "max_chars": 50000}}
+{"ts": 1787065266.897383, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787065266.8981845, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/plugins/config/snacks.lua", "max_chars": 50000}}
+{"ts": 1787065266.8996835, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787065266.9024796, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/plugins/config/catppuccin.lua", "max_chars": 50000}}
+{"ts": 1787065266.9060235, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787065266.9117286, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/plugins/config/lualine.lua", "max_chars": 50000}}
+{"ts": 1787065266.9134743, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787065266.9146693, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/plugins/config/which_key.lua", "max_chars": 50000}}
+{"ts": 1787065266.9159656, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787065266.917065, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/plugins/config/dashboard.lua", "max_chars": 50000}}
+{"ts": 1787065266.9183688, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787065266.9199402, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/plugins/config/bufferline.lua", "max_chars": 50000}}
+{"ts": 1787065266.9205065, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787065266.9212935, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/plugins/config/neo_tree.lua", "max_chars": 50000}}
+{"ts": 1787065266.9217787, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787065266.9233527, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/plugins/config/flash.lua", "max_chars": 50000}}
+{"ts": 1787065266.9240248, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787065266.9273396, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/plugins/config/smear.lua", "max_chars": 50000}}
+{"ts": 1787065266.9291584, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787065266.9305215, "event": "tool_start", "tool": "read_file", "args": {"path": "plugin/packer_compiled.lua", "max_chars": 50000}}
+{"ts": 1787065266.9313004, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787065266.933069, "event": "tool_start", "tool": "read_file", "args": {"path": "plugin/gitship.lua", "max_chars": 50000}}
+{"ts": 1787065266.9344294, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787065311.6438677, "event": "tool_start", "tool": "search_text", "args": {"query": "create_command(\"", "path": "lua/n/tools", "max_results": 200}}
+{"ts": 1787065311.6483328, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787065311.6520934, "event": "tool_start", "tool": "search_text", "args": {"query": "M.setup(", "path": "lua/n/tools", "max_results": 200}}
+{"ts": 1787065311.6609557, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787065311.66274, "event": "tool_start", "tool": "search_text", "args": {"query": "setup_autocmd", "path": "lua/n/tools", "max_results": 200}}
+{"ts": 1787065311.6664796, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787065311.66765, "event": "tool_start", "tool": "list_files", "args": {"path": "docs", "max_entries": 200}}
+{"ts": 1787065311.6683273, "event": "tool_complete", "tool": "list_files"}
+{"ts": 1787065311.6692526, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/plugins/config/autotag.lua", "max_chars": 50000}}
+{"ts": 1787065311.6700366, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787065311.6716561, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/plugins/config/autopairs.lua", "max_chars": 50000}}
+{"ts": 1787065311.6721997, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787065311.6728644, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/plugins/config/undotree.lua", "max_chars": 50000}}
+{"ts": 1787065311.673371, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787065311.6779597, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/plugins/config/gitsigns.lua", "max_chars": 50000}}
+{"ts": 1787065311.6792414, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787065484.4929395, "event": "tool_start", "tool": "read_file", "args": {"path": "nvim.log", "max_chars": 50000}}
+{"ts": 1787065484.4938004, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787065484.496924, "event": "tool_start", "tool": "search_text", "args": {"query": "vim.loop", "path": ".", "max_results": 100}}
+{"ts": 1787065484.5098662, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787065484.512053, "event": "tool_start", "tool": "search_text", "args": {"query": "vim.lsp.", "path": ".", "max_results": 200}}
+{"ts": 1787065484.5271862, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787065484.5354803, "event": "tool_start", "tool": "get_task_state", "args": {}}
+{"ts": 1787065484.5358825, "event": "tool_complete", "tool": "get_task_state"}
+{"ts": 1787065533.549507, "event": "tool_start", "tool": "search_text", "args": {"query": "require(\"", "path": ".", "max_results": 200}}
+{"ts": 1787065533.5657225, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787065533.57015, "event": "tool_start", "tool": "search_text", "args": {"query": "vim.keymap.set", "path": ".", "max_results": 200}}
+{"ts": 1787065533.581343, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787065533.5826197, "event": "tool_start", "tool": "search_text", "args": {"query": "nvim_create_autocmd", "path": ".", "max_results": 200}}
+{"ts": 1787065533.5932946, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787065533.5945387, "event": "tool_start", "tool": "search_text", "args": {"query": "vim.cmd.colorscheme", "path": ".", "max_results": 50}}
+{"ts": 1787065533.6063318, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787065533.607593, "event": "tool_start", "tool": "search_text", "args": {"query": "setup({", "path": "lua/n/plugins/config", "max_results": 200}}
+{"ts": 1787065533.6115603, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787065533.6142395, "event": "tool_start", "tool": "search_text", "args": {"query": "config.keys", "path": "lua/n/tools/runp.lua", "max_results": 100}}
+{"ts": 1787065533.6147392, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787065533.6154358, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/tools/runp.lua", "max_chars": 12000}}
+{"ts": 1787065533.616048, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787065533.6218307, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/tools/copyplus.lua", "max_chars": 12000}}
+{"ts": 1787065533.6224036, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787065533.6245265, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/tools/projectstart.lua", "max_chars": 12000}}
+{"ts": 1787065533.625185, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787065533.6272798, "event": "tool_start", "tool": "list_files", "args": {"path": "docs/archive", "max_entries": 200}}
+{"ts": 1787065533.6283865, "event": "tool_complete", "tool": "list_files"}
+{"ts": 1787065687.0616941, "event": "tool_start", "tool": "search_text", "args": {"query": "nvim_buf_add_highlight", "path": ".", "max_results": 100}}
+{"ts": 1787065687.0739465, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787065687.0749438, "event": "tool_start", "tool": "search_text", "args": {"query": "nvim_win_set_width", "path": ".", "max_results": 100}}
+{"ts": 1787065687.0841026, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787065687.085134, "event": "tool_start", "tool": "search_text", "args": {"query": "vim.highlight", "path": ".", "max_results": 100}}
+{"ts": 1787065687.0952127, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787065687.0961828, "event": "tool_start", "tool": "search_text", "args": {"query": "vim.loop", "path": ".", "max_results": 100}}
+{"ts": 1787065687.104926, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787065687.10586, "event": "tool_start", "tool": "search_text", "args": {"query": "vim.api.nvim_buf_set_option", "path": ".", "max_results": 100}}
+{"ts": 1787065687.1147597, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787065687.115742, "event": "tool_start", "tool": "search_text", "args": {"query": "vim.api.nvim_win_set_option", "path": ".", "max_results": 100}}
+{"ts": 1787065687.1246889, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787065687.12563, "event": "tool_start", "tool": "search_text", "args": {"query": "vim.lsp.get_active_clients", "path": ".", "max_results": 100}}
+{"ts": 1787065687.134184, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787065687.135908, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/tools/coding_timer.lua", "max_chars": 50000}}
+{"ts": 1787065687.1368322, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787065804.2231958, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/tools/runp.lua", "max_chars": 50000}}
+{"ts": 1787065804.2246344, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787065804.2279427, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/tools/copyplus.lua", "max_chars": 50000}}
+{"ts": 1787065804.2289822, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787065804.2321708, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/tools/projectstart.lua", "max_chars": 50000}}
+{"ts": 1787065804.232888, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787065971.500097, "event": "tool_start", "tool": "project_index", "args": {"max_files": 2000, "max_symbols_per_file": 120}}
+{"ts": 1787065971.5125542, "event": "tool_complete", "tool": "project_index"}
+{"ts": 1787065971.513632, "event": "tool_start", "tool": "list_files", "args": {"path": ".", "max_entries": 300}}
+{"ts": 1787065971.5146005, "event": "tool_complete", "tool": "list_files"}
+{"ts": 1787065971.5153887, "event": "tool_start", "tool": "git_status", "args": {}}
+{"ts": 1787065971.5418625, "event": "tool_complete", "tool": "git_status"}
+{"ts": 1787065990.6497784, "event": "tool_start", "tool": "list_files", "args": {"path": "lua", "max_entries": 500}}
+{"ts": 1787065990.6504138, "event": "tool_complete", "tool": "list_files"}
+{"ts": 1787065990.651714, "event": "tool_start", "tool": "list_files", "args": {"path": "plugin", "max_entries": 500}}
+{"ts": 1787065990.652491, "event": "tool_complete", "tool": "list_files"}
+{"ts": 1787065990.6532352, "event": "tool_start", "tool": "read_file", "args": {"path": "init.lua", "max_chars": 5000}}
+{"ts": 1787065990.6536689, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787065990.6571395, "event": "tool_start", "tool": "read_file", "args": {"path": "nvim.log", "max_chars": 10000}}
+{"ts": 1787065990.6576824, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787065990.6584632, "event": "tool_start", "tool": "read_file", "args": {"path": "README.md", "max_chars": 10000}}
+{"ts": 1787065990.6589146, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787066010.5148382, "event": "tool_start", "tool": "list_files", "args": {"path": "lua/n", "max_entries": 500}}
+{"ts": 1787066010.517664, "event": "tool_complete", "tool": "list_files"}
+{"ts": 1787066010.5208294, "event": "tool_start", "tool": "search_text", "args": {"query": "require(", "path": ".", "max_results": 200}}
+{"ts": 1787066010.5426838, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066010.5440626, "event": "tool_start", "tool": "search_text", "args": {"query": "vim.keymap.set", "path": ".", "max_results": 200}}
+{"ts": 1787066010.5565279, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066010.5589454, "event": "tool_start", "tool": "search_text", "args": {"query": "nvim_create_autocmd", "path": ".", "max_results": 200}}
+{"ts": 1787066010.5714524, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066010.5724285, "event": "tool_start", "tool": "read_file", "args": {"path": "plugin/coding_timer.lua", "max_chars": 5000}}
+{"ts": 1787066010.5741827, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787066010.5771756, "event": "tool_start", "tool": "read_file", "args": {"path": "plugin/runp.lua", "max_chars": 5000}}
+{"ts": 1787066010.5783682, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787066010.5795622, "event": "tool_start", "tool": "read_file", "args": {"path": "plugin/gitship.lua", "max_chars": 40000}}
+{"ts": 1787066010.5801303, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787066039.4977353, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/init.lua", "max_chars": 10000}}
+{"ts": 1787066039.5001593, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787066039.5024564, "event": "tool_start", "tool": "list_files", "args": {"path": "lua/n/core", "max_entries": 200}}
+{"ts": 1787066039.5042453, "event": "tool_complete", "tool": "list_files"}
+{"ts": 1787066039.5060613, "event": "tool_start", "tool": "list_files", "args": {"path": "lua/n/plugins", "max_entries": 300}}
+{"ts": 1787066039.5077488, "event": "tool_complete", "tool": "list_files"}
+{"ts": 1787066039.5145152, "event": "tool_start", "tool": "list_files", "args": {"path": "lua/n/plugins/config", "max_entries": 300}}
+{"ts": 1787066039.5194097, "event": "tool_complete", "tool": "list_files"}
+{"ts": 1787066039.524369, "event": "tool_start", "tool": "list_files", "args": {"path": "lua/n/tools", "max_entries": 300}}
+{"ts": 1787066039.5259652, "event": "tool_complete", "tool": "list_files"}
+{"ts": 1787066039.52766, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/plugins/init.lua", "max_chars": 30000}}
+{"ts": 1787066039.5287852, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787066039.5301237, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/core/options.lua", "max_chars": 20000}}
+{"ts": 1787066039.5312412, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787066039.5322921, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/core/keymaps.lua", "max_chars": 30000}}
+{"ts": 1787066039.532819, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787066039.533449, "event": "tool_start", "tool": "read_file", "args": {"path": "plugin/packer_compiled.lua", "max_chars": 30000}}
+{"ts": 1787066039.5338938, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787066068.8877563, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/plugins/config/lsp.lua", "max_chars": 20000}}
+{"ts": 1787066068.88848, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787066068.889178, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/plugins/config/treesitter.lua", "max_chars": 10000}}
+{"ts": 1787066068.889668, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787066068.8902893, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/plugins/config/autotag.lua", "max_chars": 10000}}
+{"ts": 1787066068.8910923, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787066068.8918421, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/plugins/config/completion.lua", "max_chars": 15000}}
+{"ts": 1787066068.8926518, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787066068.8934007, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/plugins/config/formatting.lua", "max_chars": 15000}}
+{"ts": 1787066068.895427, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787066068.900377, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/plugins/config/flash.lua", "max_chars": 15000}}
+{"ts": 1787066068.9012845, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787066068.9020863, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/plugins/config/snacks.lua", "max_chars": 15000}}
+{"ts": 1787066068.9026184, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787066068.9033527, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/plugins/config/which_key.lua", "max_chars": 15000}}
+{"ts": 1787066068.9040895, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787066068.9049685, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/plugins/config/bufferline.lua", "max_chars": 25000}}
+{"ts": 1787066068.9055328, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787066068.9087727, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/plugins/config/neo_tree.lua", "max_chars": 30000}}
+{"ts": 1787066068.911342, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787066068.9135096, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/plugins/config/dashboard.lua", "max_chars": 20000}}
+{"ts": 1787066068.9144452, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787066068.9155014, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/plugins/config/web_syntax.lua", "max_chars": 15000}}
+{"ts": 1787066068.9172192, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787066068.9180398, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/plugins/config/catppuccin.lua", "max_chars": 10000}}
+{"ts": 1787066068.9185128, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787066068.9230678, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/plugins/config/lualine.lua", "max_chars": 15000}}
+{"ts": 1787066068.9241068, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787066068.925043, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/plugins/config/smear.lua", "max_chars": 10000}}
+{"ts": 1787066068.9256313, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787066068.9263668, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/plugins/config/autopairs.lua", "max_chars": 5000}}
+{"ts": 1787066068.926885, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787066068.9277053, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/plugins/config/gitsigns.lua", "max_chars": 5000}}
+{"ts": 1787066068.928215, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787066068.9290423, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/plugins/config/undotree.lua", "max_chars": 5000}}
+{"ts": 1787066068.9295464, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787066100.7355137, "event": "tool_start", "tool": "search_text", "args": {"query": "nvim_create_user_command", "path": ".", "max_results": 200}}
+{"ts": 1787066100.745071, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066100.7465394, "event": "tool_start", "tool": "search_text", "args": {"query": "nvim_create_augroup", "path": ".", "max_results": 200}}
+{"ts": 1787066100.7606163, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066100.763104, "event": "tool_start", "tool": "search_text", "args": {"query": "vim.loop", "path": ".", "max_results": 200}}
+{"ts": 1787066100.7742288, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066100.777831, "event": "tool_start", "tool": "search_text", "args": {"query": "vim.api.nvim_set_keymap", "path": ".", "max_results": 200}}
+{"ts": 1787066100.7909563, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066100.7932427, "event": "tool_start", "tool": "search_text", "args": {"query": "vim.cmd [[au", "path": ".", "max_results": 200}}
+{"ts": 1787066100.8029864, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066100.805177, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/tools/copyplus.lua", "max_chars": 30000}}
+{"ts": 1787066100.8063357, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787066100.810384, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/tools/projectstart.lua", "max_chars": 40000}}
+{"ts": 1787066100.8118305, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787066100.8144474, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/tools/runp.lua", "max_chars": 50000}}
+{"ts": 1787066100.815788, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787066100.8182657, "event": "tool_start", "tool": "read_file", "args": {"path": "lua/n/tools/coding_timer.lua", "max_chars": 50000}}
+{"ts": 1787066100.8189797, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787066145.2064278, "event": "tool_start", "tool": "search_text", "args": {"query": "VimSuspend", "path": "lua/n/tools/coding_timer.lua", "max_results": 20}}
+{"ts": 1787066145.2071319, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066145.2102807, "event": "tool_start", "tool": "search_text", "args": {"query": "VimResume", "path": "lua/n/tools/coding_timer.lua", "max_results": 20}}
+{"ts": 1787066145.2111967, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066145.2132473, "event": "tool_start", "tool": "search_text", "args": {"query": "M.setup", "path": "lua/n/tools/coding_timer.lua", "max_results": 20}}
+{"ts": 1787066145.2137575, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066145.2173073, "event": "tool_start", "tool": "search_text", "args": {"query": "vim.deprecate", "path": ".", "max_results": 100}}
+{"ts": 1787066145.230104, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066145.2320428, "event": "tool_start", "tool": "git_diff_check", "args": {"max_chars": 10000}}
+{"ts": 1787066145.2417033, "event": "tool_complete", "tool": "git_diff_check"}
+{"ts": 1787066199.7854095, "event": "tool_start", "tool": "search_text", "args": {"query": "FocusGained", "path": "lua/n/tools/coding_timer.lua", "max_results": 20}}
+{"ts": 1787066199.786038, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066199.7876012, "event": "tool_start", "tool": "search_text", "args": {"query": "VimLeavePre", "path": "lua/n/tools/coding_timer.lua", "max_results": 20}}
+{"ts": 1787066199.7881992, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066199.7890995, "event": "tool_start", "tool": "search_text", "args": {"query": "<leader>e", "path": "lua", "max_results": 100}}
+{"ts": 1787066199.7995334, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066199.8021574, "event": "tool_start", "tool": "search_text", "args": {"query": "<leader>y", "path": "lua", "max_results": 100}}
+{"ts": 1787066199.8138497, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066199.815195, "event": "tool_start", "tool": "search_text", "args": {"query": "<F6>", "path": "lua", "max_results": 100}}
+{"ts": 1787066199.8224819, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066199.8282194, "event": "tool_start", "tool": "search_text", "args": {"query": "<A-n>", "path": "lua", "max_results": 100}}
+{"ts": 1787066199.8364112, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066199.841563, "event": "tool_start", "tool": "search_text", "args": {"query": "vim.lsp.enable", "path": ".", "max_results": 100}}
+{"ts": 1787066199.8533597, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066199.8623345, "event": "tool_start", "tool": "search_text", "args": {"query": "automatic_enable", "path": ".", "max_results": 100}}
+{"ts": 1787066199.8720524, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066199.8734822, "event": "tool_start", "tool": "search_text", "args": {"query": "additional_vim_regex_highlighting", "path": ".", "max_results": 100}}
+{"ts": 1787066199.8841116, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066199.8855395, "event": "tool_start", "tool": "search_text", "args": {"query": "syntax enable", "path": ".", "max_results": 100}}
+{"ts": 1787066199.8959033, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066315.0783489, "event": "tool_start", "tool": "search_text", "args": {"query": "create_commands()", "path": "lua/n/tools/coding_timer.lua", "max_results": 20}}
+{"ts": 1787066315.0796657, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066315.0814826, "event": "tool_start", "tool": "search_text", "args": {"query": "create_autocommands()", "path": "lua/n/tools/coding_timer.lua", "max_results": 20}}
+{"ts": 1787066315.0819676, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066315.0827062, "event": "tool_start", "tool": "search_text", "args": {"query": "start_timer", "path": "lua/n/tools/coding_timer.lua", "max_results": 20}}
+{"ts": 1787066315.0841875, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066315.0854497, "event": "tool_start", "tool": "search_text", "args": {"query": "vim.uv", "path": ".", "max_results": 100}}
+{"ts": 1787066315.100814, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066315.1018636, "event": "tool_start", "tool": "search_text", "args": {"query": "vim.highlight.on_yank", "path": ".", "max_results": 100}}
+{"ts": 1787066315.1144574, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066315.116987, "event": "tool_start", "tool": "search_text", "args": {"query": "get_expanded_nodes", "path": ".", "max_results": 50}}
+{"ts": 1787066315.1267443, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066315.127798, "event": "tool_start", "tool": "search_text", "args": {"query": "get_state(\"filesystem\"", "path": ".", "max_results": 50}}
+{"ts": 1787066315.139258, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066417.488814, "event": "tool_start", "tool": "search_text", "args": {"query": "nvim-cmp", "path": ".", "max_results": 100}}
+{"ts": 1787066417.5042183, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066417.505885, "event": "tool_start", "tool": "search_text", "args": {"query": "blink_cmp", "path": ".", "max_results": 100}}
+{"ts": 1787066417.520296, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066417.5233471, "event": "tool_start", "tool": "search_text", "args": {"query": "cmp = true", "path": ".", "max_results": 100}}
+{"ts": 1787066417.5333648, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066417.5377254, "event": "tool_start", "tool": "search_text", "args": {"query": "after = \"catppuccin\"", "path": "lua/n/plugins/init.lua", "max_results": 50}}
+{"ts": 1787066417.5388258, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066417.5416167, "event": "tool_start", "tool": "search_text", "args": {"query": "tag =", "path": "lua/n/plugins/init.lua", "max_results": 100}}
+{"ts": 1787066417.5430286, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066514.529455, "event": "tool_start", "tool": "restricted_shell", "args": {"command": "tail -n 180 lua/n/tools/coding_timer.lua", "timeout": 20}}
+{"ts": 1787066514.5375984, "event": "tool_complete", "tool": "restricted_shell"}
+{"ts": 1787066605.9155295, "event": "tool_start", "tool": "search_text", "args": {"query": "buffer =", "path": "lua", "max_results": 200}}
+{"ts": 1787066605.9277883, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066605.9291778, "event": "tool_start", "tool": "search_text", "args": {"query": "nvim_buf_add_highlight", "path": "lua", "max_results": 100}}
+{"ts": 1787066605.9420505, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066605.9440427, "event": "tool_start", "tool": "search_text", "args": {"query": "vim.diff", "path": "lua", "max_results": 100}}
+{"ts": 1787066605.9512382, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066605.9523706, "event": "tool_start", "tool": "search_text", "args": {"query": "vim.highlight", "path": "lua", "max_results": 100}}
+{"ts": 1787066605.9629622, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066605.9642935, "event": "tool_start", "tool": "search_text", "args": {"query": "vim.loop", "path": ".", "max_results": 100}}
+{"ts": 1787066605.976732, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066605.9791915, "event": "tool_start", "tool": "search_text", "args": {"query": "nvim_win_set_width", "path": ".", "max_results": 100}}
+{"ts": 1787066605.9890027, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066605.993096, "event": "tool_start", "tool": "search_text", "args": {"query": "leftmost = elements[1].id", "path": "lua/n/plugins/config/bufferline.lua", "max_results": 20}}
+{"ts": 1787066605.9937131, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066605.9950588, "event": "tool_start", "tool": "search_text", "args": {"query": "if not can_close then", "path": "lua/n/plugins/config/bufferline.lua", "max_results": 20}}
+{"ts": 1787066605.9959166, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066605.9982026, "event": "tool_start", "tool": "search_text", "args": {"query": "focus_left", "path": "lua/n/tools/runp.lua", "max_results": 30}}
+{"ts": 1787066605.9989352, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066606.00078, "event": "tool_start", "tool": "search_text", "args": {"query": "package_path_str", "path": "plugin/packer_compiled.lua", "max_results": 20}}
+{"ts": 1787066606.001459, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066759.2220774, "event": "tool_start", "tool": "search_text", "args": {"query": "while #elements > max_open_buffers do", "path": "lua/n/plugins/config/bufferline.lua", "max_results": 20}}
+{"ts": 1787066759.2227492, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066759.2261794, "event": "tool_start", "tool": "search_text", "args": {"query": "local leftmost = elements[1].id", "path": "lua/n/plugins/config/bufferline.lua", "max_results": 20}}
+{"ts": 1787066759.2267337, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066759.232132, "event": "tool_start", "tool": "search_text", "args": {"query": "if not can_close then", "path": "lua/n/plugins/config/bufferline.lua", "max_results": 20}}
+{"ts": 1787066759.234745, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066759.2361257, "event": "tool_start", "tool": "search_text", "args": {"query": "local focus_left = leave_terminal", "path": "lua/n/tools/runp.lua", "max_results": 20}}
+{"ts": 1787066759.2375343, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066759.2395668, "event": "tool_start", "tool": "search_text", "args": {"query": "config.keys.focus_code, focus_left", "path": "lua/n/tools/runp.lua", "max_results": 20}}
+{"ts": 1787066759.240226, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066759.243245, "event": "tool_start", "tool": "search_text", "args": {"query": "native_lsp", "path": "lua/n/plugins/config/catppuccin.lua", "max_results": 20}}
+{"ts": 1787066759.2438178, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066759.2447586, "event": "tool_start", "tool": "search_text", "args": {"query": "cmp = true", "path": "lua/n/plugins/config/catppuccin.lua", "max_results": 20}}
+{"ts": 1787066759.2456393, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066759.246654, "event": "tool_start", "tool": "search_text", "args": {"query": "additional_vim_regex_highlighting = true", "path": "lua/n/plugins/config/treesitter.lua", "max_results": 20}}
+{"ts": 1787066759.2471232, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066759.2479892, "event": "tool_start", "tool": "search_text", "args": {"query": "\"<leader>e\",", "path": "lua/n/core/keymaps.lua", "max_results": 20}}
+{"ts": 1787066759.248796, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787066759.251196, "event": "tool_start", "tool": "search_text", "args": {"query": "\"<leader>ee\",", "path": "lua/n/core/keymaps.lua", "max_results": 20}}
+{"ts": 1787066759.2523012, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787067084.7368557, "event": "tool_start", "tool": "restricted_shell", "args": {"command": "printf 'PWD='; pwd; printf '\\nTOOLS\\n'; for x in nvim lua luajit luac; do printf '%-8s ' \"$x\"; command -v \"$x\" || true; done", "timeout": 20}}
+{"ts": 1787067084.7378309, "event": "tool_error", "tool": "restricted_shell", "error": "PermissionError: shell chaining, pipes, redirects, and substitutions are disabled in CYBER"}
+{"ts": 1787067088.1989589, "event": "tool_start", "tool": "verify_project", "args": {"include_tests": false, "timeout_per_command": 60}}
+{"ts": 1787067088.2073925, "event": "tool_complete", "tool": "verify_project"}
+{"ts": 1787067088.2176826, "event": "tool_start", "tool": "get_task_state", "args": {}}
+{"ts": 1787067088.2181373, "event": "tool_complete", "tool": "get_task_state"}
+{"ts": 1787067123.5817657, "event": "tool_start", "tool": "restricted_shell", "args": {"command": "nvim --version", "timeout": 20}}
+{"ts": 1787067123.5832624, "event": "tool_error", "tool": "restricted_shell", "error": "PermissionError: command is not allowed by the CYBER shell policy: nvim"}
+{"ts": 1787067126.3566515, "event": "tool_start", "tool": "restricted_shell", "args": {"command": "lua -v", "timeout": 20}}
+{"ts": 1787067126.359403, "event": "tool_error", "tool": "restricted_shell", "error": "PermissionError: command is not allowed by the CYBER shell policy: lua"}
+{"ts": 1787067127.3608363, "event": "tool_start", "tool": "restricted_shell", "args": {"command": "luajit -v", "timeout": 20}}
+{"ts": 1787067127.3620481, "event": "tool_error", "tool": "restricted_shell", "error": "PermissionError: command is not allowed by the CYBER shell policy: luajit"}
+{"ts": 1787067128.531863, "event": "tool_start", "tool": "restricted_shell", "args": {"command": "luac -v", "timeout": 20}}
+{"ts": 1787067128.5327773, "event": "tool_error", "tool": "restricted_shell", "error": "PermissionError: command is not allowed by the CYBER shell policy: luac"}
+{"ts": 1787067182.348886, "event": "tool_start", "tool": "project_index", "args": {"max_files": 500, "max_symbols_per_file": 200}}
+{"ts": 1787067182.3607166, "event": "tool_complete", "tool": "project_index"}
+{"ts": 1787067182.3624349, "event": "tool_start", "tool": "dependency_inventory", "args": {}}
+{"ts": 1787067182.3653195, "event": "tool_complete", "tool": "dependency_inventory"}
+{"ts": 1787067182.3686848, "event": "tool_start", "tool": "search_text", "args": {"query": "use({", "path": "lua/n/plugins/init.lua", "max_results": 200}}
+{"ts": 1787067182.3703468, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787067182.3723857, "event": "tool_start", "tool": "search_text", "args": {"query": "use(\"", "path": "lua/n/plugins/init.lua", "max_results": 200}}
+{"ts": 1787067182.3729968, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787067182.3763406, "event": "tool_start", "tool": "read_file", "args": {"path": "nvim.log", "max_chars": 30000}}
+{"ts": 1787067182.3768475, "event": "tool_complete", "tool": "read_file"}
+{"ts": 1787067202.9940646, "event": "tool_start", "tool": "verify_targeted", "args": {"paths": ["init.lua", "lua/n/init.lua", "lua/n/core/options.lua", "lua/n/core/keymaps.lua", "lua/n/plugins/init.lua", "lua/n/plugins/config/lsp.lua", "lua/n/plugins/config/treesitter.lua", "lua/n/plugins/config/neo_tree.lua", "lua/n/plugins/config/bufferline.lua", "lua/n/plugins/config/snacks.lua", "lua/n/tools/coding_timer.lua", "lua/n/tools/copyplus.lua", "lua/n/tools/projectstart.lua", "lua/n/tools/runp.lua", "plugin/gitship.lua", "plugin/runp.lua", "plugin/coding_timer.lua"], "timeout_per_command": 60}}
+{"ts": 1787067203.0254216, "event": "tool_complete", "tool": "verify_targeted"}
+{"ts": 1787067237.3353713, "event": "tool_start", "tool": "search_text", "args": {"query": "require(\"", "path": ".", "max_results": 200}}
+{"ts": 1787067237.3525171, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787067237.3538907, "event": "tool_start", "tool": "search_text", "args": {"query": "nvim_create_autocmd", "path": ".", "max_results": 200}}
+{"ts": 1787067237.3690774, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787067237.3714895, "event": "tool_start", "tool": "search_text", "args": {"query": "vim.keymap.set", "path": ".", "max_results": 200}}
+{"ts": 1787067237.3871615, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787067237.3897054, "event": "tool_start", "tool": "search_text", "args": {"query": "vim.api.nvim_create_user_command", "path": ".", "max_results": 200}}
+{"ts": 1787067237.403454, "event": "tool_complete", "tool": "search_text"}
+{"ts": 1787067237.4046648, "event": "tool_start", "tool": "git_status", "args": {}}
+{"ts": 1787067237.4133663, "event": "tool_complete", "tool": "git_status"}
+{"ts": 1787067237.4149578, "event": "tool_start", "tool": "git_diff_check", "args": {"max_chars": 10000}}
+{"ts": 1787067237.4247456, "event": "tool_complete", "tool": "git_diff_check"}
