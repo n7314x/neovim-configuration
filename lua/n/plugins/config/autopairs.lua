@@ -1,6 +1,10 @@
 local autopairs = require("nvim-autopairs")
 
-autopairs.setup({})
+autopairs.setup({
+    enabled = function(bufnr)
+        return not vim.b[bufnr].large_file
+    end,
+})
 
 local javascript_filetypes = {
     javascript = true,
@@ -45,11 +49,17 @@ local function opening_parenthesis_is_call(opts)
     local cursor = vim.api.nvim_win_get_cursor(0)
     local row = cursor[1] - 1
     local column = opts.col - 1
-    local lines = vim.api.nvim_buf_get_lines(opts.bufnr, 0, -1, false)
+    local line_count = vim.api.nvim_buf_line_count(opts.bufnr)
+    local first_line = math.max(0, row - 50)
+    local last_line = math.min(line_count, row + 51)
+    local lines = vim.api.nvim_buf_get_lines(opts.bufnr, first_line, last_line, false)
+    local local_row = row - first_line
 
     -- Parse a temporary version containing the closing parenthesis. This lets
     -- Tree-sitter distinguish calls from if/for/function/method parentheses.
-    lines[row + 1] = opts.text:sub(1, opts.col) .. ")" .. opts.text:sub(opts.col + 1)
+    -- Only parse nearby context: reparsing the entire buffer on every `(` was
+    -- the main source of insert-mode lag as files grew.
+    lines[local_row + 1] = opts.text:sub(1, opts.col) .. ")" .. opts.text:sub(opts.col + 1)
 
     local parser_ok, parser = pcall(
         vim.treesitter.get_string_parser,
@@ -65,7 +75,12 @@ local function opening_parenthesis_is_call(opts)
         return false
     end
 
-    local node = trees[1]:root():descendant_for_range(row, column, row, column + 1)
+    local node = trees[1]:root():descendant_for_range(
+        local_row,
+        column,
+        local_row,
+        column + 1
+    )
     local is_call = false
 
     while node do

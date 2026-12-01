@@ -1,0 +1,69 @@
+use { mount, unmount } from "nexa/ui"
+
+// fn fake() component Fake state fake = "not code"
+/* outer { " fn
+   /* nested comment */
+   still a comment: view { <Fake /> }
+*/
+let title: string = "Nexa Spectrum: fn state /* text */ // text"
+let escaped = "quote: \" slash: \\ newline: \n tab: \t return: \r"
+let string = 7
+let record = {label: title, value: string, "data-id": 2}
+let values: int[][] = [[1, 2], [3]]
+var total: float = 1.5e-2
+let ratio: number = 2E3
+let ready: bool = true
+let visible: boolean = false
+let empty = null
+
+fn greet(person: string) -> string {
+    return "Hello, " + person
+}
+fn first(items: int[][]) -> int[] {
+    return items[0]
+}
+fn log() -> void {
+    print(greet(title), record.label, first(values)[0])
+}
+
+each value in values[0] {
+    total += value
+}
+while total < 10 {
+    total *= 2
+}
+when ready && !visible || empty == null {
+    log()
+} otherwise when ratio != 0 {
+    total -= 1
+} otherwise {
+    total /= 2
+}
+let arithmetic = (2 + 3 - 1) * 4 / 2 % 3
+let ordered = 1 <= 2 && 3 >= 2 && 3 > 1
+
+component Badge {
+    view { <span>Nexa</span> }
+}
+
+component Spectrum {
+    state count: int = 0
+    state label = "Fresh green"
+    fn increment() { count += 1 }
+    fn doubled() -> int { return count * 2 }
+    view /* comment { /* nested */ } */ {
+        <main class="spectrum" data-count={doubled()} hidden={false}>
+            <Badge />
+            <custom-element data-id="nexa" disabled />
+            <input type="text" value={label} />
+            <p>fn state 42 // literal /* literal */ "quoted text"</p>
+            <p>{ {nested: {value: count}}.nested.value } {count < 4 && count >= 0}</p>
+            <p>{"state fn /* */ } < > \""}</p>
+            <p>{count /* } nested /* { */ still comment */ + 1}</p>
+            <button on:click={increment}>Count: {count}; doubled: {doubled()}</button>
+        </main>
+    }
+}
+
+mount(Spectrum, "#root")
+unmount("#root")

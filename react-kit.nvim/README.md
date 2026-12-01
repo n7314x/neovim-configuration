@@ -14,6 +14,7 @@ Neovim 0.12+. It uses `vim.lsp.config()` and `vim.lsp.enable()` directly.
 - React snippets through Blink and `friendly-snippets`
 - Prettier/Prettierd formatting and format on save
 - buffer-local React keymaps, commands, health checks, and highlight overrides
+- one-command Vite dev server and live browser preview in a Kitty pane
 
 ## Dependencies
 
@@ -24,7 +25,7 @@ Neovim 0.12+. It uses `vim.lsp.config()` and `vim.lsp.enable()` directly.
 - `windwp/nvim-ts-autotag`
 - `stevearc/conform.nvim`
 
-The containing Neovim configuration declares these for Packer and enables
+The containing Neovim configuration declares these with lazy.nvim and enables
 Tree-sitter highlighting separately. A standalone installation can use any
 plugin manager as long as the dependencies load before
 `require("react-kit").setup()`.
@@ -35,6 +36,11 @@ Node.js is required by the language servers and Prettier. React prop completion
 also requires the project's React typings (normally installed with React's
 TypeScript dependencies), and Tailwind features require Tailwind to be present
 in the project.
+
+The live preview uses npm and the project's `dev` script. Kitty and
+`terminal-browser` are needed for a browser pane beside Neovim. The preview
+installs missing project dependencies with `npm ci` when a lockfile exists,
+then uses Vite's live updates after each save.
 
 ## Setup
 
@@ -106,6 +112,10 @@ JavaScript React, TypeScript, and TypeScript React buffers.
 
 Commands: `:ReactKitFormat`, `:ReactKitOrganizeImports`,
 `:ReactKitInlayHints`, and `:ReactKitInfo`.
+
+For live React preview, press `<leader>rv` or run `:ReactPreview`.
+`<leader>rl` / `:ReactPreviewLogs` shows server output;
+`<leader>rs` / `:ReactPreviewStop` stops it. `:ReactPreviewStatus` shows its URL.
 
 Run `:checkhealth react-kit` to verify dependencies and language-server
 executables.

@@ -47,6 +47,9 @@ function M.setup(options)
     require("react-kit.integrations").setup_completion(config)
     require("react-kit.integrations").setup_formatting(config)
     require("react-kit.lsp").setup(config)
+    if config.preview.enabled then
+        require("react-kit.preview").setup(config.preview)
+    end
     setup_commands(config)
 end
 

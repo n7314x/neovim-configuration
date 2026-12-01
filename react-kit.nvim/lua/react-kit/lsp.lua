@@ -46,6 +46,10 @@ local function setup_attach(config)
         group = group,
         desc = "Set up react-kit.nvim buffer features",
         callback = function(event)
+            if vim.b[event.buf].large_file then
+                return
+            end
+
             local client = vim.lsp.get_client_by_id(event.data.client_id)
             if not client then
                 return

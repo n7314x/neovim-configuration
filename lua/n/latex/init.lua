@@ -6,6 +6,16 @@ local function executable(name)
     return vim.fn.executable(name) == 1
 end
 
+local function load_plugin(name)
+    local ok, lazy = pcall(require, "lazy")
+    if not ok then
+        return false, "lazy.nvim is unavailable"
+    end
+
+    local loaded, result = pcall(lazy.load, { plugins = { name } })
+    return loaded, result
+end
+
 local function configure_vimtex()
     vim.g.vimtex_compiler_method = "latexmk"
     vim.g.vimtex_compiler_latexmk = {
@@ -28,11 +38,11 @@ local function configure_vimtex()
     -- The browser preview handles viewing and both SyncTeX directions.
     vim.g.vimtex_view_enabled = 0
 
-    local ok, error_message = pcall(vim.cmd.packadd, "vimtex")
+    local ok, error_message = load_plugin("vimtex")
     if not ok then
         vim.schedule(function()
             vim.notify(
-                "LaTeX mode: VimTeX is not installed yet (run :PackerSync)",
+                "LaTeX mode: VimTeX is not installed yet (run :Lazy sync)",
                 vim.log.levels.WARN
             )
         end)
@@ -83,11 +93,11 @@ local function configure_texlab()
 end
 
 local function configure_luasnip()
-    local loaded, error_message = pcall(vim.cmd.packadd, "LuaSnip")
+    local loaded, error_message = load_plugin("LuaSnip")
     if not loaded then
         vim.schedule(function()
             vim.notify(
-                "LaTeX mode: LuaSnip is not installed yet (run :PackerSync)",
+                "LaTeX mode: LuaSnip is not installed yet (run :Lazy sync)",
                 vim.log.levels.WARN
             )
         end)
@@ -229,7 +239,11 @@ local function configure_autocommands(vimtex_loaded)
             group = group,
             pattern = "VimtexEventInitPost",
             callback = function(event)
-                if not executable("latexmk") or vim.b[event.buf].n_latex_compiler_started then
+                if #vim.api.nvim_list_uis() == 0
+                    or not executable("latexmk")
+                    or vim.fn.exists(":VimtexCompile") ~= 2
+                    or vim.b[event.buf].n_latex_compiler_started
+                then
                     return
                 end
 

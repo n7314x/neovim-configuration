@@ -8,8 +8,10 @@ if vim.env.NVIM_LATEX_MODE == "1" then
 end
 
 require("n.core.options")
+require("n.core.large_file").setup()
+require("n.core.autocmds")
 require("n.core.keymaps")
-require("n.plugins")
+require("n.core.lazy")
 require("n.tools.copyplus")
 require("n.tools.projectstart")
 vim.api.nvim_create_user_command("Wp", function()

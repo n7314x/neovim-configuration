@@ -599,9 +599,9 @@ local function install_yank_keymaps()
   -- The <Plug> layer makes CopyPlus own the y mappings while the nonrecursive
   -- right-hand side still invokes Neovim's mature built-in yank operator.
   vim.keymap.set("n", "<Plug>(CopyPlusYank)", "y", { silent = true })
-  vim.keymap.set("x", "<Plug>(CopyPlusYank)", "y", { silent = true })
+  vim.keymap.set("x", "<Plug>(CopyPlusYank)", "ygv", { silent = true })
   vim.keymap.set("n", "<Plug>(CopyPlusYankLine)", "Y", { silent = true })
-  vim.keymap.set("x", "<Plug>(CopyPlusYankLine)", "Y", { silent = true })
+  vim.keymap.set("x", "<Plug>(CopyPlusYankLine)", "Ygv", { silent = true })
 
   vim.keymap.set("n", "y", "<Plug>(CopyPlusYank)", {
     remap = true,

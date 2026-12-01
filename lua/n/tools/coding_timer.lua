@@ -832,6 +832,10 @@ local function buffer_lines(buf)
 end
 
 local function snapshot_eligibility(buf, path)
+  if vim.b[buf].large_file then
+    return false, "large-file mode is active"
+  end
+
   local ok, line_count = pcall(api.nvim_buf_line_count, buf)
   if not ok then
     return false, "the buffer line count is unavailable"
@@ -968,7 +972,7 @@ local function snapshot_buffer(buf, new_file)
   local path = buffer_path(buf)
   local allowed, reason, bytes = snapshot_eligibility(buf, path)
   if not allowed then
-    remember_snapshot_skip(buf, path, reason, true)
+    remember_snapshot_skip(buf, path, reason, not vim.b[buf].large_file)
     return
   end
 
@@ -1043,7 +1047,7 @@ local function handle_write(buf)
     if previous_tick and current_tick ~= previous_tick then
       record_edit(path, buffer_language(buf, path), 0, 0, true)
     end
-    remember_snapshot_skip(buf, path, reason, true)
+    remember_snapshot_skip(buf, path, reason, not vim.b[buf].large_file)
     if state.dirty then
       flush(false)
     end
@@ -1754,6 +1758,16 @@ local function create_autocommands()
   }, {
     group = group,
     callback = function(event)
+      -- Cursor movement is extremely frequent while scrolling. Large files
+      -- still record activity through BufEnter, InsertEnter, and TextChanged,
+      -- so skipping these two events avoids work without losing edit timing.
+      if
+        vim.b[event.buf].large_file
+        and (event.event == "CursorMoved" or event.event == "CursorMovedI")
+      then
+        return
+      end
+
       if state.snapshots[event.buf] then
         touch_snapshot(event.buf)
       elseif is_trackable(event.buf) then

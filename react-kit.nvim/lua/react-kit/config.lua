@@ -32,6 +32,10 @@ local js_ts_settings = {
 }
 
 M.defaults = {
+    preview = {
+        enabled = true,
+        open_browser = true,
+    },
     filetypes = {
         "javascript",
         "javascriptreact",

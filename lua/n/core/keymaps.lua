@@ -1,117 +1,65 @@
-vim.keymap.set(
-    "n",
-    "<leader>pv",
-    "<cmd>Neotree toggle filesystem reveal left<CR>",
-    {
-        silent = true,
-        desc = "Reveal file in explorer",
-    }
-)
+local map = vim.keymap.set
 
--- truly the best remap ive ever discovered; lets you press the keys below to exit insert mode
-vim.keymap.set("i", "jk", "<Esc>", { silent = true })
-vim.keymap.set("i", "JK", "<Esc>", { silent = true })
-vim.keymap.set("i", "kj", "<Esc>", { silent = true })
-vim.keymap.set("i", "KJ", "<Esc>", { silent = true })
+map("i", "jk", "<Esc>", { silent = true })
+map("i", "JK", "<Esc>", { silent = true })
+map("i", "kj", "<Esc>", { silent = true })
+map("i", "KJ", "<Esc>", { silent = true })
+map("i", "<C-c>", "<Esc>")
 
+map("v", "J", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
+map("v", "K", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
 
-vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv")
-vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
+map("n", "J", "mzJ`z")
+map("n", "<C-d>", "<C-d>zz")
+map("n", "<C-u>", "<C-u>zz")
+map("n", "n", "nzzzv")
+map("n", "N", "Nzzzv")
+map("n", "=ap", "ma=ap'a", { desc = "Format paragraph" })
 
-vim.keymap.set("n", "J", "mzJ`z")
-vim.keymap.set("n", "<C-d>", "<C-d>zz")
-vim.keymap.set("n", "<C-u>", "<C-u>zz")
-vim.keymap.set("n", "n", "nzzzv")
-vim.keymap.set("n", "N", "Nzzzv")
-vim.keymap.set("n", "=ap", "ma=ap'a")
+map("x", "<leader>p", [["_dP]], { desc = "Paste without replacing register" })
+map("n", "<leader>y", [["+y]], { desc = "Yank to system clipboard" })
+map("x", "<leader>y", [["+ygv]], { desc = "Yank to system clipboard and keep selection" })
+map("n", "<leader>Y", [["+Y]], { desc = "Yank line to system clipboard" })
+map({ "n", "v" }, "<leader>d", [["_d]], { desc = "Delete without replacing register" })
 
--- greatest remap ever (according to mr primeagen)
-vim.keymap.set("x", "<leader>p", [["_dP]], { desc = "Paste without replacing register" })
+map("n", "Q", "<Nop>")
+map("n", "q", "<Nop>", { silent = true })
+map("n", "<leader>q", "q", { desc = "Record macro" })
 
--- next greatest remap ever : asbjornHaland
-vim.keymap.set({ "n", "v" }, "<leader>y", [["+y]], { desc = "Yank to system clipboard" })
-vim.keymap.set("n", "<leader>Y", [["+Y]], { desc = "Yank line to system clipboard" })
+map("n", "<leader>w", "<cmd>write<cr>", { silent = true, desc = "Write file" })
+map("n", "<leader>x", "<cmd>wqall<cr>", { silent = true, desc = "Save all and quit" })
+map("n", "<leader>Q", "<cmd>qa<cr>", { silent = true, desc = "Quit all" })
 
-vim.keymap.set({ "n", "v" }, "<leader>d", "\"_d", { desc = "Delete without replacing register" })
+map("n", "<leader>h", "<cmd>wincmd h<cr>", { silent = true, desc = "Window left" })
+map("n", "<leader>j", "<cmd>wincmd j<cr>", { silent = true, desc = "Window down" })
+map("n", "<leader>k", "<cmd>wincmd k<cr>", { silent = true, desc = "Window up" })
+map("n", "<leader>l", "<cmd>wincmd l<cr>", { silent = true, desc = "Window right" })
 
-vim.keymap.set("i", "<C-c>", "<Esc>")
+map("n", "<C-k>", "<cmd>cnext<cr>zz", { desc = "Next quickfix item" })
+map("n", "<C-j>", "<cmd>cprev<cr>zz", { desc = "Previous quickfix item" })
 
-vim.keymap.set("n", "Q", "<nop>")
-
-vim.keymap.set("n", "<C-k>", "<cmd>cnext<CR>zz")
-vim.keymap.set("n", "<C-j>", "<cmd>cprev<CR>zz")
-vim.keymap.set("n", "<leader>k", "<cmd>lnext<CR>zz", { desc = "Next location-list item" })
-vim.keymap.set("n", "<leader>j", "<cmd>lprev<CR>zz", { desc = "Previous location-list item" })
-
-vim.keymap.set("n", "<leader>cd", function()
+map("n", "<leader>cd", function()
     vim.diagnostic.open_float({ scope = "line" })
-end, { desc = "Show line diagnostics" })
-
-vim.keymap.set("n", "[d", function()
+end, { desc = "Line diagnostics" })
+map("n", "[d", function()
     vim.diagnostic.jump({ count = -1, float = true })
 end, { desc = "Previous diagnostic" })
-
-vim.keymap.set("n", "]d", function()
+map("n", "]d", function()
     vim.diagnostic.jump({ count = 1, float = true })
 end, { desc = "Next diagnostic" })
 
-vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], {
+map("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], {
     desc = "Replace word under cursor",
 })
 
--- opens the neotree sidebar filesystem
-vim.keymap.set(
-    "n",
-    "<leader>e",
-    "<cmd>Neotree toggle filesystem reveal left<CR>",
-    {
-        silent = true,
-        desc = "Toggle file explorer",
-    }
-)
+map("n", "[b", "<cmd>bprevious<cr>", { silent = true, desc = "Previous buffer" })
+map("n", "]b", "<cmd>bnext<cr>", { silent = true, desc = "Next buffer" })
 
--- opens the neotree floating filesystem
-vim.keymap.set(
-    "n",
-    "<leader>f",
-    "<cmd>Neotree float filesystem reveal<CR>",
-    {
-        silent = true,
-        desc = "Floating file explorer",
-    }
-)
+map("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Enter normal mode" })
 
--- Browser-safe window navigation (avoids Ctrl-W, which closes browser tabs).
-local function focus_file_explorer()
-    for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
-        local buf = vim.api.nvim_win_get_buf(win)
-        if vim.bo[buf].filetype == "neo-tree" then
-            vim.api.nvim_set_current_win(win)
-            return
-        end
-    end
-
-    vim.cmd("Neotree focus filesystem left")
-end
-
-vim.keymap.set("n", "<leader>h", focus_file_explorer, {
-    silent = true,
-    desc = "Focus file explorer",
-})
-
-vim.keymap.set("n", "<leader>l", "<cmd>wincmd l<CR>", {
-    silent = true,
-    desc = "Focus window to the right",
-})
-
--- this stops macros from recording after pressing q and requires you to leader then press q
-vim.keymap.set("n", "q", "<Nop>", { silent = true })
-vim.keymap.set("n", "<leader>q", "q", { desc = "Record macro" })
-
--- Make exact :q and :w commands act on all windows and buffers.
--- Neovim requires user commands to start with a capital letter, so map
--- the typed :wp command to :Wp when Enter is pressed.
-vim.keymap.set("c", "<CR>", function()
+-- Preserve the existing command-line shortcuts: :wp runs the project writer,
+-- while exact :w and :q apply to every open buffer/window.
+map("c", "<CR>", function()
     if vim.fn.getcmdtype() == ":" then
         local command = vim.fn.getcmdline()
         if command == "wp" then
@@ -123,13 +71,3 @@ vim.keymap.set("c", "<CR>", function()
     end
     return "<CR>"
 end, { expr = true })
-
--- write to a file by pressing leader then w instead of just doing :w
-vim.keymap.set("n", "<leader>w", "<cmd>w<CR>", {
-    noremap = true,
-    silent = true,
-    desc = "Write file",
-})
-
--- this lets you press leader and then x to write then exit
-vim.keymap.set("n", "<leader>x", "<cmd>wq<CR>", { silent = true, desc = "Write and quit" })
